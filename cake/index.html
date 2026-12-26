@@ -57,6 +57,11 @@ footer{gap:clamp(16px,3.6vh,36px)}
  .choice svg{display:none}
 }
 @media(max-height:630px) and (orientation:portrait){main{--size:min(96vw,55svh)}footer{gap:14px}}
+
+#pause{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;color:var(--gold);display:grid;place-items:center}
+#pause .track{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--remaining,1))*100);transform:rotate(-90deg);transform-origin:50% 50%}
+#pause:not(.paused) .play,#pause.paused .bars{display:none}
+@media(max-height:560px) and (orientation:landscape){#pause{right:6px;top:4px}}
 </style>
 </head>
 <body>
@@ -96,6 +101,14 @@ footer{gap:clamp(16px,3.6vh,36px)}
     </div>
   </footer>
 </main>
+<button id="pause" type="button" aria-label="暂停循环" hidden>
+  <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+    <circle cx="17" cy="17" r="15" stroke="currentColor" opacity=".17"/>
+    <circle class="track" cx="17" cy="17" r="15" stroke="currentColor" opacity=".76" pathLength="100" stroke-width="1.3"/>
+    <path class="bars" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M14.4 13v8m5.2-8v8"/>
+    <path class="play" fill="currentColor" d="M13 11.5L23 17l-10 5.5z"/>
+  </svg>
+</button>
 <script>
 'use strict';
 // One entry per module, without the four-module quiet zone. Level Q.
@@ -152,122 +165,7 @@ function surface(width,height=width) {
   c.width=width; c.height=height;
   return c;
 }
-const vanilla = ['#fffce4','#fff5d7','#fff1b2','#fffdfa','#ffe79c'];
-const honey = ['#ffbc52','#ff984c','#ffce68','#ffe385','#ec8544'];
-const strawberry = ['#fa5b78','#ff8f91','#ff4261','#fe6d76','#ff9b94'];
-const blush = ['#ff97a0','#ffb3a4','#ff708d','#ff9da4','#ffdcbe'];
-const mint = ['#44edc1','#88ffde','#5ad7be','#70e1da','#baffed'];
-const teal = ['#239d95','#2c8292','#2ac2af','#43c4c0','#29b194'];
-const ice = ['#8fcffd','#d1faff','#97e4ea','#4fbfd1'];
-const glyphs = [];
-// The cake is sampled on a fixed type grid. Layers are drawn from back to front.
-function buildCake() {
-  const grid = new Map();
-  function mark(i,j,colors,chars='@%0&#*',power=1,flame=0) {
-    const x=i*12+S/2,y=j*17+8;
-    grid.set(j*100+i,{x,y,color:pick(colors),char:pick(chars),power,flame});
-  }
-  function disk(y,rx,ry,draw) {
-    for(let i=-floor(rx/12); i<=floor(rx/12); i++) {
-      const u=i*12/rx;
-      draw(i,u,ry*sqrt(1-u*u),y);
-    }
-  }
-  function plate() {
-    disk(798,458,129,(i,u,d,y)=>{
-      for(let j=37;j<=56;j++) {
-        const v = j*17+8-y;
-        if(abs(v)<=d+1) mark(i,j,teal,'-:.=*',.62);
-        if(abs(v-d)<10 || abs(v+d)<9) mark(i,j,ice,'+=*#');
-        if(v>d+10 && v<d+33 && abs(u)<.965) mark(i,j,teal,'+=:*',.75);
-      }
-    });
-  }
-  function tier(y,rx,ry,h,top) {
-    disk(y,rx,ry,(i,u,d)=>{
-      const rim=y+d, under=rim+h;
-      const wave=cos((top?5:7)*Math.asin(u)*2);
-      const drip=30+20*wave+26*Math.pow(max(0,wave),5);
-      const light=1-.42*Math.pow(abs(u),3);
-      for(let j=14;j<=54;j++) {
-        const v=j*17+8;
-        if(v<y-d-4 || v>under+4) continue;
-        if(v<rim-11) {
-          const back = v<y-d+17;
-          mark(i,j,back?vanilla:pick([vanilla,blush,vanilla]),back?'@0#':'o*+%#0',back?1:.94);
-        } else if(v-rim<drip) {
-          mark(i,j,vanilla,'@#0@&%',light);
-        } else if(v-rim<drip+16) {
-          mark(i,j,top?mint:strawberry,'oO#*%',light);
-        } else if(under-v<14) {
-          mark(i,j,top?teal:strawberry,'#%@',light*.78);
-        } else if(under-v<34) {
-          mark(i,j,vanilla,'0@*#',light);
-        } else if(under-v<52) {
-          mark(i,j,top?teal:strawberry,'=%##',light);
-        } else {
-          const candy=rand()<.125;
-          mark(i,j,candy?pick([ice,honey,vanilla]):top?mint:blush,
-               candy?'+*':pick(['@#0*%&&','+*#%o=']),light*(.72+rand()*.28));
-        }
-      }
-    });
-  }
-  function berry(x,y) {
-    const rows=['  v|v  ',' \\|// ',' .@@@. ','+@@#@@+','@@*@#@#',' #@@#@ ','  *@*  '];
-    rows.forEach((row,j)=>[...row].forEach((c,i)=>{
-      if(c===' ') return;
-      const palette=j<2?mint:(j===3 && i===2 || j===4 && i===1)?vanilla:
-                    (i+j)%5===0?honey:strawberry;
-      mark(x+i-3,y+j-5,palette,j<2?c:'@#@0%',j<2?1:i>4?.8:1);
-    }));
-  }
-  function icing(x,y) {
-    ['  *  ',' o@o ','@&#0@'].forEach((s,j)=>[...s].forEach((c,i)=>{
-      if(c!==' ')mark(x+i-2,y+j-2,vanilla,c);
-    }));
-  }
-  function candle(x,digit) {
-    const shapes = {
-      2:['  xxxxxxx  ',' xxxxxxxxx ','xxxx   xxxx','xxx     xxx','       xxxx','      xxxx ','    xxxxx  ','   xxxx    ','  xxxx     ',' xxxx   xxx','xxxxxxxxxxx','xxxxxxxxxxx'],
-      4:['      xxxx ','     xxxxx ','    xxxxxx ','   xxx xxx ','  xxx  xxx ',' xxxx  xxx ','xxxx   xxx ','xxxxxxxxxxx','xxxxxxxxxxx','       xxx ','       xxx ','       xxx ']
-    };
-    const wick=x+(digit===4?3:0);
-    for(const j of [20,21]) mark(wick,j,honey,'|');
-    shapes[digit].forEach((row,j)=>[...row].forEach((c,i)=>{
-      if(c===' ')return;
-      const side=row[i+1]!=='x' || shapes[digit][j+1]?.[i]!=='x';
-      mark(x+i-5,8+j,side?honey:vanilla,side?'@@#':'@#0',1);
-    }));
-    mark(wick,7,honey,'|');
-    ['    .  ','   +*  ','  ***  ',' **@** ',' #@@@# ','  #@#  '].forEach((row,j)=>[...row].forEach((c,i)=>{
-      if(c!==' ') mark(wick+i-3,1+j,c==='@'?vanilla:honey,c,1,j+1);
-    }));
-  }
-  plate();
-  tier(627,401,92,168,false);
-  for(const sign of [-1,1]){
-    berry(29*sign,38);
-    icing(25*sign,40);
-    berry(20*sign,41);
-    icing(15*sign,42);
-    berry(10*sign,42);
-    icing(5*sign,42);
-  }
-  berry(0,42);
-  tier(414,271,61,140,true);
-  for(const sign of [-1,1]) {
-    berry(19*sign,23);
-    icing(15*sign,25);
-    berry(10*sign,26);
-    icing(5*sign,26);
-  }
-  berry(0,26);
-  candle(-8,2); candle(8,4);
-  glyphs.push(...grid.values());
-}
-buildCake();
-
+const mint=['#44edc1','#88ffde','#5ad7be','#70e1da','#baffed'];
 // Preserve all finder squares and the quiet zone, including on small screens.
 const tiles = [];
 matrix.forEach((row,j)=>[...row].forEach((cell,i)=>{
@@ -311,27 +209,7 @@ function setTheme(light) {
   swap.querySelector('span').textContent=light?'深底码':'白底码';
 }
 setTheme(false);
-// Recursively pair nearby groups. Every character has an actual QR destination.
-function pair(points,targets,axis='y') {
-  if(targets.length===1) {
-    points.forEach((g,i)=>{
-      const direction=rand()*TAU;
-      g.target=targets[0]; g.primary=i===0;
-      g.angle=.84-g.y*.00059+rand()*.38;
-      g.dx=cos(direction)*(18+rand()*78);
-      g.dy=sin(direction)*(12+rand()*70);
-      g.delay=(g.y/S)*.14+rand()*.14;
-    });
-    return;
-  }
-  const order=(a,b)=>a[axis]-b[axis];
-  points.sort(order); targets.sort(order);
-  const mid=floor(targets.length/2), n=Math.round(points.length*mid/targets.length);
-  const next=axis==='x'?'y':'x';
-  pair(points.slice(0,n),targets.slice(0,mid),next);
-  pair(points.slice(n),targets.slice(mid),next);
-}
-pair(glyphs.slice(),tiles.slice());
+
 function halo(c,x,y,r,color,alpha) {
   const light=c.createRadialGradient(x,y,0,x,y,r);
   light.addColorStop(0,color);light.addColorStop(1,color+'00');
@@ -347,74 +225,268 @@ function spark(c,x,y,r,color,alpha) {
   }
   c.fill();
 }
-// A cached glyph atlas avoids re-rasterizing the individual letters as they fly.
-const atlas=surface(48*48,48*Math.ceil(glyphs.length/48));
-const still=surface(S*2), glow=surface(S/2);
-function typeset() {
-  const a=atlas.getContext('2d');
-  a.clearRect(0,0,atlas.width,atlas.height);
-  a.font='bold 38px Plex, Menlo, monospace'; a.textAlign='center'; a.textBaseline='middle';
-  glyphs.forEach((g,i)=>{
-    g.u=i%48*48;g.v=floor(i/48)*48;
-    a.fillStyle=g.color; a.fillText(g.char,g.u+24,g.v+25);
+
+// World coordinates: y goes down, positive z points towards the reader.
+// The cake and the code share one turntable and the same projected outline.
+const lerp=(a,b,u)=>a+(b-a)*u;
+function ramp(g,stops) {
+  stops.forEach(([at,color])=>g.addColorStop(at,color));
+  return g;
+}
+const across=(c,w,stops)=>ramp(c.createLinearGradient(-w,0,w,0),stops);
+const down=(c,y,h,stops)=>ramp(c.createLinearGradient(0,y,0,y+h),stops);
+function oval(c,x,y,rx,ry,fill) {
+  c.fillStyle=fill; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,TAU); c.fill();
+}
+function stroke(c,p,color,w) {
+  c.strokeStyle=color; c.lineWidth=w; c.lineJoin='round'; c.lineCap='round'; c.stroke(p);
+}
+function shape(c,d,fill) {
+  c.fillStyle=fill;c.fill(new Path2D(d));
+}
+function shadow(c,x,y,w,h,color) {
+  c.save();c.translate(x,y);c.scale(1,h/w);
+  halo(c,0,0,w,color,c.globalAlpha);c.restore();
+}
+
+function saucer(c,r,y,depth) {
+  const d=max(12,depth*1.31);
+  shadow(c,0,y+72,r+28,d*.9,'#020717');
+  oval(c,0,y+43,r*.8,d*.89,'#174c61');
+  oval(c,0,y+32,r*.82,d*.9,'#65afad');
+  oval(c,0,y+19,r,d,across(c,r,[[0,'#24516a'],[.16,'#6fbcb9'],[.6,'#397b8e'],[.89,'#174661'],[1,'#39778a']]));
+  oval(c,0,y+10,r+2,d+1,across(c,r,[[0,'#bc8159'],[.23,'#ffeb99'],[.7,'#e8aa67'],[1,'#ffda8c']]));
+  oval(c,0,y,r+2,d+1,down(c,y-d,d*2,[[0,'#72bbc3'],[.72,'#8dcfcd'],[1,'#b6f4df']]));
+  oval(c,0,y-3,r-16,d-6,down(c,y-d,d*2,[[0,'#153b59'],[1,'#428091']]));
+  oval(c,0,y-3,r-23,d-9,'#80bfc0');
+  shadow(c,6,y,r,d,'#192032');
+}
+
+// Draw features in surface coordinates so the far cheek disappears round the side.
+function smile(c,w,y,depth,angle,ms) {
+  function feature(a,dy,paint) {
+    const az=angle+a, z=cos(az);
+    if(z<.01) return;
+    c.save(); c.translate(w*sin(az),y+depth*z+dy); c.scale(z,1);
+    paint(); c.restore();
+  }
+  const blink=1-.94*Math.exp(-Math.pow(((ms%4120)-2300)/78,2));
+  for(const sign of [-1,1]) {
+    feature(sign*.65,26,()=>{
+      shadow(c,0,0,60,31,'#ff7b89');
+      oval(c,0,0,31,15,'#ff9b99');
+      oval(c,-9,-5,8,3,'#ffc2b2');
+    });
+    feature(sign*.426,-4,()=>{
+      c.scale(1,blink);
+      oval(c,0,3,24,32,'#eaffde');
+      oval(c,0,0,24,32,down(c,-32,64,[[0,'#1d1c32'],[.72,'#352436'],[1,'#7c493b']]));
+      oval(c,-7,-12,8,9,'#fffdf7');
+      oval(c,9,11,4,4,'#f8e6d4');
+    });
+  }
+  feature(0,21,()=>{
+    stroke(c,new Path2D('M-28 0 C-19 28 19 28 28 0'),'#472d37',10);
   });
-  const s=still.getContext('2d'), b=glow.getContext('2d');
-  s.setTransform(2,0,0,2,0,0);s.clearRect(0,0,S,S);
-  for(const g of glyphs) if(!g.flame) letter(s,g,g.x,g.y,24,g.power);
-  b.clearRect(0,0,glow.width,glow.height);
-  b.filter='blur(5px)'; b.drawImage(still,0,0,glow.width,glow.height);
 }
-function letter(c,g,x,y,w,opacity) {
-  c.globalAlpha=opacity;
-  c.drawImage(atlas,g.u,g.v,48,48,x-w/2,y-w/2,w,w);
-}
-const glints=[
-  [95,381,21],[166,265,10],[277,134,18],[692,121,10],[767,237,23],
-  [905,512,16],[69,551,9],[837,372,8],[221,507,14],[740,506,14],
-  [339,681,11],[652,720,16],[308,440,15],[492,846,11],[809,820,15]
-];
-function draw(c,t,ms) {
+
+function frosting(c,w,top,d,angle,thickness) {
+  const path=new Path2D();
+  path.moveTo(-w-4,top);path.lineTo(w+4,top);
+  // Trace the hem around the cylinder rather than sliding a flat texture.
+  for(let i=0;i<=120;i++) {
+    const az=(.5-i/120)*PI;
+    const lobe=.5+.5*cos(14*(az-angle)+.38);
+    const y=top+d*cos(az)+thickness*(47+44*sqrt(lobe));
+    path.lineTo((w+4)*sin(az),y);
+  }
+  path.closePath();
   c.save();
-  c.clearRect(0,0,S,S);
-  if(t>=1) {
-    c.drawImage(qr,0,0,S,S);
-    c.restore(); return;
+  c.translate(0,11*thickness);c.fillStyle='#143e4938';c.fill(path);
+  c.translate(0,-6*thickness);c.fillStyle='#d99977';c.fill(path);
+  c.translate(0,-5*thickness);
+  c.fillStyle=across(c,w,[[0,'#e2af90'],[.09,'#ffe5bd'],[.3,'#fff9dc'],[.58,'#ffefce'],[.9,'#f1be9c'],[1,'#ffe2b1']]);c.fill(path);
+  c.clip(path);
+  c.fillStyle=down(c,top,105+d,[[0,'#fffce9c7'],[.68,'#ffeacc00'],[1,'#d570493d']]);
+  c.fillRect(-w-6,top,w*2+12,d+110);
+  c.restore();
+  oval(c,0,top,w+4,d+1,down(c,top-d,2*d+1,[[0,'#ffeabf'],[.29,'#fff9e5'],[.88,'#fff6d9'],[1,'#ffe7bf']]));
+  oval(c,-w*.21,top-d*.55,w*.35,d*.15,'#fffef4af');
+}
+
+function fruit(c,sign) {
+  c.save();c.rotate(sign*.19);
+  const berry=new Path2D('M0 -115 C46 -115 73 -82 58 -46 C49 -22 19 6 0 6 C-22 6 -54 -30 -60 -56 C-70 -99 -39 -117 0 -115');
+  c.fillStyle=ramp(c.createRadialGradient(-27,-90,3,0,-52,78),[[0,'#ffb39c'],[.3,'#ff6966'],[.7,'#ed3857'],[.92,'#bd2241'],[1,'#f45461']]);
+  c.fill(berry);
+  for(const [x,y] of [[-19,-62],[13,-80],[34,-55],[5,-34],[-34,-83]]) {
+    oval(c,x,y+3,4.6,6.6,'#ad273d81');oval(c,x,y,3.7,5.2,'#ffe696');
   }
-  const rest=1-ease(t/.44);
-  if(t>.55) paper(c,positive,ease((t-.55)/.45));
-  if(rest>0) {
-    for(const x of [S/2-96,S/2+132]) {
-      const f=sin(ms*.005+x)*.5+sin(ms*.013+x)*.3;
-      halo(c,x,95,93+f*6,'#ff8a17',rest*(.22+.045*f));
-      halo(c,x,86,50+f*6,'#ffb322',rest*(.24+.09*f));
-    }
-    c.globalCompositeOperation='lighter';
-    c.globalAlpha=.61*rest;c.drawImage(glow,0,0,S,S);
-    c.globalCompositeOperation='source-over';
+  oval(c,-35,-90,10,6,'#ffffff8c');
+  const green=down(c,-47,54,[[0,'#95ebac'],[1,'#219673']]);
+  for(const angle of [-1.25,-.63,.23,.96,1.7]){
+    c.save(); c.translate(-2,-104);c.rotate(angle);
+    shape(c,'M0 6 Q-25 -17 0 -45 Q24 -20 0 6',green);
+    c.restore();
   }
-  if(t===0) { c.globalAlpha=1;c.drawImage(still,0,0,S,S); }
-  for(const g of glyphs) {
-    if(t===0 && !g.flame) continue;
-    const m=clamp((t-g.delay)/.72), u=ease(m), wave=sin(PI*u), to=g.target;
-    const block=ease((m-.45)/.48);
-    const color=positive?to.ink:to.color;
-    if(m===1) {if(g.primary)tile(c,to.x,to.y,step-1,color);continue;}
-    const f=g.flame?sin(ms*.009+g.x*.01)*((7-g.flame)*1.2):0;
-    const a=g.angle*wave, px=(g.x+f-S/2)*(1-u)+(to.x-S/2)*u;
-    const py=(g.y+f*.64-S/2)*(1-u)+(to.y-S/2)*u;
-    const x=S/2+px*cos(a)-py*sin(a)+g.dx*wave;
-    const y=S/2+px*sin(a)+py*cos(a)+g.dy*wave;
-    if(block<1)letter(c,g,x,y,24-4*wave,g.power*(1-block));
-    if(g.primary && block>0) tile(c,x,y,(step-1)*(.25+.75*block),color,block);
-  }
-  if(rest>0) glints.forEach(([x,y,r],i)=>{
-    const k=.5+.5*cos(i*1.92+ms*(.0016+i*.000046));
-    const color=i%3===1?'#99fbe5':i%3===2?'#fffbee':'#ffdb83';
-    halo(c,x,y,r*1.9,color,.13*k*rest);
-    spark(c,x,y,r*(.5+.7*k),color,(.35+.65*k)*rest);
-  });
   c.restore();
 }
+function cream(c) {
+  const tint=across(c,46,[[0,'#f3bc92'],[.35,'#fffbe9'],[.75,'#ffe4c0'],[1,'#d68763']]);
+  shape(c,'M-46 -18 C-48 -49 -10 -40 -4 -76 C2 -51 47 -47 46 -17 C44 10 -40 12 -46 -18Z',tint);
+  shape(c,'M-33 -9 Q-45 -32 -1 -55 Q-19 -28 -16 -7Z','#fffdf1b3');
+}
+
+const numbers=[
+  new Path2D('M-61 -146 C-48 -213 66 -206 61 -138 C58 -89 -25 -83 -63 -14 L66 -14'),
+  new Path2D('M43 -12 L43 -192 L-70 -73 L76 -73')
+];
+function candle(c,digit,ms,squash,edge) {
+  const four=digit===1, wick=four?43:-2;
+  const flame=sin(ms*.006+digit*1.2)+sin(ms*.011+digit)*.44;
+  c.save();c.scale(squash,1);
+  stroke(c,new Path2D('M'+wick+' -220 v-23'),'#95523d',8);
+  stroke(c,new Path2D('M'+wick+' -15 v35'),'#d38246',13);
+  const p=numbers[digit];
+  const side=down(c,-219,236,[[0,'#ffc96e'],[.45,'#de7b3b'],[.86,'#b75530'],[1,'#e58e48']]);
+  // A round wax bevel and a short extrusion give the digits a visible edge.
+  for(let i=4;i>0;i--){
+    c.save();c.translate(i*edge,2.7*i);stroke(c,p,side,53);c.restore();
+  }
+  stroke(c,p,'#ffcc72',54);
+  stroke(c,p,down(c,-205,218,[[0,'#fff7bc'],[.47,'#ffcb59'],[.8,'#ffb74b'],[1,'#ffe284']]),47);
+  c.translate(-4,-5);stroke(c,p,'#fffce48a',15);
+  c.translate(-3,-6);stroke(c,p,'#fffce48f',5);
+  c.restore();
+  c.save();c.translate(wick*squash,-233);
+  const alpha=c.globalAlpha;
+  halo(c,0,-37,125,'#fd8e17',alpha*.25);
+  halo(c,0,-31,70,'#ffad25',alpha*.44);
+  c.globalAlpha=alpha;
+  c.transform(1,0,-flame*.077,1+flame*.042,0,0);
+  shape(c,'M0 0 C-53 -6 -24 -64 6 -107 C1 -64 68 -19 0 0',down(c,-107,108,[[0,'#ff7f32'],[.48,'#ffae24'],[1,'#ffe461']]));
+  shape(c,'M1 -1 C-26 -9 -14 -39 2 -62 C6 -43 32 -7 1 -1','#fffce2');
+  c.restore();
+}
+
+function toppings(c,angle,top,d,w,k,ms) {
+  if(!k)return;
+  const decor=[];
+  function place(x,z,paint) {
+    const side=(x*cos(angle)+z*sin(angle))*w/336;
+    const depth=(z*cos(angle)-x*sin(angle))/336;
+    decor.push({x:side,y:top+d*depth,z:depth,paint});
+  }
+  for(const sign of [-1,1]){
+    place(238*sign,50,()=>fruit(c,sign));
+    place(105*sign,202,()=>cream(c));
+    place(92*sign,-28,()=>candle(c,sign>0?1:0,ms,.2+.69*cos(angle),-9*sin(angle)+1.9));
+  }
+  place(0,247,()=>cream(c));
+  decor.sort((a,b)=>a.z-b.z);
+  for(const p of decor) {
+    c.save();c.translate(p.x,p.y);c.scale(k,k);
+    shadow(c,2,2,85,25,'#e1a176');c.restore();
+  }
+  for(const p of decor) {
+    c.save();c.translate(p.x,p.y);
+    c.scale(k*(1+.09*p.z),k*(1+.09*p.z));
+    p.paint();c.restore();
+  }
+}
+function cylinder(c,w,top,bottom,d,corner,angle,ms,k) {
+  const h=bottom-top;
+  const mint=across(c,w,[[0,'#3b9f9e'],[.07,'#72d9c3'],[.25,'#a6f6cf'],[.49,'#8aecd1'],[.8,'#50c4b7'],[.96,'#29969d'],[1,'#60bfc3']]);
+  c.save();
+  // Rounded edges smoothly flatten as the circular cake becomes a slim tile.
+  c.beginPath();
+  const r=lerp(w,54,corner);
+  const upper={x:r,y:lerp(d,54,corner)},lower={x:r,y:lerp(d+27,54,corner)};
+  c.roundRect(-w,top-d,2*w,h+2*d,[upper,upper,lower,lower]);
+  c.clip();
+  c.fillStyle=mint;c.fillRect(-w,top-d,w*2,h+2*d);
+  const glaze=down(c,top-d,h+d*2,[[0,'#00849256'],[.57,'#ffe7ad00'],[.88,'#097d9324'],[1,'#07385275']]);
+  c.fillStyle=glaze;c.fillRect(-w,top-d,2*w,h+2*d);
+  if(k>0) {
+    const band=(dy,fill)=>{
+      c.fillStyle=fill;
+      c.beginPath(); c.ellipse(0,bottom-dy,w+1,d+.5,0,0,PI);
+      c.lineTo(-w-1,bottom+d+2);c.lineTo(w+1,bottom+d+2);c.fill();
+    };
+    const cream=across(c,w,[[0,'#bf755d'],[.15,'#ffe19f'],[.46,'#fff2c7'],[.88,'#eeb982'],[1,'#be8366']]);
+    band(78*k,cream);
+    band(60*k,across(c,w,[[0,'#c54e54'],[.22,'#ff9396'],[.55,'#ff8583'],[.93,'#d34857'],[1,'#fe886f']]));
+    band(32*k,cream);
+    band(10*k,'#b9644294');
+    smile(c,w,top+h*.557,d,angle,ms);
+  }
+  c.restore();
+}
+const glints=[[86,349,26],[220,177,16],[141,214,7],[730,104,17],[851,294,30],[913,582,12],[64,665,12],[829,176,8]];
+function draw(c,turn,ms) {
+  c.save();c.clearRect(0,0,S,S);
+  // turn advances 0 -> 1 -> 2. It never unwinds on the trip back.
+  const q=turn<=1?turn:2-turn, dir=turn<=1?1:-1;
+  if(q===1){ c.drawImage(qr,0,0,S,S); c.restore();return; }
+  const angle=PI*turn;
+  const unfold=ease((q-.235)/.68);
+  const center=lerp(600,492,unfold)-22*sin(PI*unfold);
+  const half=lerp(180,492,unfold);
+  const top=center-half, bottom=center+half;
+  const depth=100*(1-ease((q-.1)/.47));
+  // Projection of a rounded cylinder with an expanding, flat back.
+  const w=lerp(336,492*abs(cos(angle))+30*abs(sin(angle)),unfold);
+  const corner=ease((q-.43)/.16);
+  const cap=1-ease((q-.32)/.17), base=1-ease((q-.24)/.32);
+  const icons=1-ease((q-.21)/.24);
+  c.translate(S/2,0);
+  if(base>0){
+    c.save(); c.globalAlpha=base;
+    saucer(c,w+base*81,bottom+18*base,depth);c.restore();
+  }
+  cylinder(c,w,top,bottom,depth,corner,angle,ms,base);
+  if(cap>0) {
+    c.save();c.globalAlpha=cap;
+    frosting(c,w,top,depth,angle,cap);
+    c.restore();
+    toppings(c,angle,top,depth,w,icons,ms);
+  }
+  if(q>.5) {
+    const face=984*(-cos(angle))*unfold;
+    const start=dir>0?-w:w-face;
+    const remaining=2*w-face;
+    // The scanner face sweeps round the same leading edge in both directions.
+    c.save();
+    c.beginPath();c.roundRect(-w,top,2*w,2*half,positive?54*(1-ease((q-.62)/.28)):54);c.clip();
+    c.fillStyle=positive?'#fff':'#030d14';
+    c.fillRect(start,top,face,2*half);
+    c.drawImage(qr,start,top,face,2*half);
+    const sheen=.27*(1-ease((q-.53)/.4));
+    c.fillStyle=dir>0?across(c,w,[[0,'#fff4ce'],[.5,'#ffe2a400'],[1,'#000a30']]):
+                        across(c,w,[[0,'#000a30'],[.5,'#ffe2a400'],[1,'#fff4ce']]);
+    c.globalAlpha=sheen;c.fillRect(start,top,face,2*half);
+    c.globalAlpha=1;
+    if(remaining>.01) {
+      const x=dir>0?w-remaining:-w;
+      const edge=ramp(c.createLinearGradient(x,0,x+remaining,0),[[0,'#337c8a'],[.08,'#baf2dc'],[.23,'#51a49d'],[.77,'#17566e'],[1,'#17405b']]);
+      c.globalAlpha=ease((q-.5)/.19);
+      c.fillStyle=edge;c.fillRect(x,top,remaining,2*half);
+    }
+    c.restore();
+  }
+  c.restore();
+  if(cap>0){
+    c.save();
+    glints.forEach(([x,y,r],i)=>{
+      const k=.5+.5*cos(i*1.92+ms*(.0016+i*.000046));
+      const color=i%3===1?'#99fbe5':i%3===2?'#fffbee':'#ffdb83';
+      halo(c,x,y,r*1.9,color,.17*k*cap);
+      spark(c,x,y,r*(.55+.65*k),color,(.4+.6*k)*cap);
+    });
+    c.restore();
+  }
+}
+
 const randomStar=generator(1982);
 const dust=Array.from({length:350},(_,i)=>({
   u:randomStar(),v:randomStar(),phase:randomStar()*TAU,
@@ -434,63 +506,96 @@ function drawSky(ms,w,h) {
   }
   stars.globalAlpha=1;
 }
-let progress=0, target=0, prevTime=0, lastArt=-1000, lastSky=-1000, timer=0;
-let width=0, height=0;
-function paint(ms,force=false) {
-  if(force || ms-lastSky>58) {drawSky(ms,width,height);lastSky=ms;}
-  if(force || progress!==target || (progress===0 && ms-lastArt>42)) {
-    if(reduce.matches) progress=target;
-    else if(progress!==target){
-      const dt=min(60,ms-prevTime)/1550;
-      progress=target?min(1,progress+dt):max(0,progress-dt);
-    }
-    draw(ctx,progress,ms); lastArt=ms;
-    art.classList.toggle('ready',progress===1);
+const show=byId('show'),back=byId('back'),actions=back.parentNode,pause=byId('pause');
+const holds=[3400,6000], turnDuration=1700;
+let paused=reduce.matches, moving=false, page=0, progress=0, elapsed=0;
+let last=0, lastSky=-1000, lastCake=-1000, raf=0;
+let width=0,height=0,clock=0;
+function updateControls() {
+  const qrUp=page===1;
+  const focus=document.activeElement;
+  const follow=focus===show || actions.contains(focus);
+  art.classList.toggle('ready',qrUp);
+  show.hidden=qrUp;
+  actions.hidden=!qrUp;
+  art.setAttribute('aria-label',qrUp?'手账二维码，轻触变回蛋糕':'将生日蛋糕变成手账二维码');
+  if(follow)(qrUp?back:show).focus({preventScroll:true});
+}
+function updatePause() {
+  pause.classList.toggle('paused',paused);
+  pause.title=paused?'自动循环':'暂停循环';
+  pause.setAttribute('aria-label',pause.title);
+}
+function finish() {
+  page=1-page;progress=page;moving=false;elapsed=0;
+  updateControls();
+}
+function advance() {
+  if(moving)return;
+  moving=true; elapsed=0;
+  art.classList.remove('ready');
+  if(reduce.matches)finish();
+}
+function frame(now,force=false) {
+  raf=0;
+  if(document.hidden && !force)return;
+  const dt=last?max(0,now-last):0;
+  last=now;
+  if(!paused || moving)elapsed+=dt;
+  if(!reduce.matches)clock+=dt;
+  if(!moving && !paused && elapsed>=holds[page]){advance();force=true;}
+  if(moving && elapsed>=turnDuration){finish();force=true;}
+  if(force || clock-lastSky>58){drawSky(clock,width,height);lastSky=clock;}
+  if(moving) {
+    // A half-turn per change with zero end velocity. No particle paths or reverse easing.
+    const phase=ease(elapsed/turnDuration);
+    progress=page?1-phase:phase;
+    draw(ctx,page ? 2-progress : progress,clock);
+  } else if(force || (!page && clock-lastCake>=32)) {
+    draw(ctx,page,clock);lastCake=clock;
   }
-  prevTime=ms;
+  const remaining=paused || moving?1:1-elapsed/holds[page];
+  pause.style.setProperty('--remaining',remaining);
+  if(!document.hidden && (!reduce.matches || !paused))raf=requestAnimationFrame(frame);
 }
-function loop(ms) {
-  timer=0;paint(ms);
-  if(!reduce.matches && !document.hidden) timer=requestAnimationFrame(loop);
-}
-function refresh() {
-  cancelAnimationFrame(timer);timer=0;
-  const ms=performance.now();
-  prevTime=ms;
-  paint(ms,true);
-  if(!reduce.matches && !document.hidden) timer=requestAnimationFrame(loop);
+function refresh(){
+  cancelAnimationFrame(raf);last=0;frame(performance.now(),true);
 }
 function resize() {
   const dpr=min(3,devicePixelRatio||1);
   width=sky.clientWidth; height=sky.clientHeight;
   sky.width=Math.round(width*dpr);sky.height=Math.round(height*dpr);
   stars.setTransform(dpr,0,0,dpr,0,0);
-  const pixels=min(S*2,max(S,Math.round(art.clientWidth*dpr)));
+  const pixels=min(S*1.5,Math.round(art.clientWidth*dpr));
   canvas.width=canvas.height=pixels;
   ctx.setTransform(pixels/S,0,0,pixels/S,0,0);
   refresh();
 }
-const show=byId('show'),back=byId('back'),actions=back.parentNode;
 function toggle() {
-  const moveFocus=document.activeElement===show || document.activeElement===back;
-  target=1-target;
-  show.hidden=!!target;
-  actions.hidden=!target;
-  art.setAttribute('aria-label',target?'手账二维码，轻触变回蛋糕':'将生日蛋糕变成手账二维码');
-  if(moveFocus)(target?back:show).focus({preventScroll:true});
-  refresh();
+  if(moving)return;
+  advance();refresh();
 }
-art.addEventListener('click',toggle);
-show.addEventListener('click',toggle);
-back.addEventListener('click',toggle);
-swap.addEventListener('click',()=>{setTheme(!positive);refresh();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape' && target)toggle();});
+for(const button of [art,show,back])button.addEventListener('click',toggle);
+swap.addEventListener('click',()=>{
+  if(moving)return;
+  setTheme(!positive);elapsed=0;refresh();
+});
+pause.addEventListener('click',()=>{
+  paused=!paused;
+  if(!moving)elapsed=0;
+  updatePause();refresh();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && page)toggle();});
 window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',refresh);
-reduce.addEventListener('change',refresh);
-actions.hidden=true;show.hidden=false;back.hidden=false;swap.hidden=false;
-typeset();resize();
-document.fonts.load('38px Plex').then(()=>{typeset();refresh();}).catch(()=>{});
+reduce.addEventListener('change',()=>{
+  paused=reduce.matches;
+  if(moving)finish();
+  updatePause();refresh();
+});
+back.hidden=false;swap.hidden=false;pause.hidden=false;
+updateControls();updatePause();resize();
+
 </script>
 </body>
 </html>
