@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='33'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
-<title>Happy Birthday, Bobby! · In Transit</title>
+<title>Happy Birthday</title>
 <style>
 @font-face{font-family:Instrument;src:url(../book/assets/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
 @font-face{font-family:Plex;src:url(../book/assets/ibm-plex-mono-normal.woff2) format('woff2');font-display:swap}
@@ -20,43 +20,36 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
 button,a{border:0;padding:0;text-decoration:none;cursor:pointer;font:inherit;color:inherit;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{--size:min(96vw,61vh,650px);--size:min(96vw,61svh,650px);
+main{--size:min(96vw,68vh,650px);--size:min(96vw,68svh,650px);
  position:relative;display:flex;align-items:center;flex-direction:column;
- gap:clamp(10px,3.3vh,44px);gap:clamp(8px,calc((100svh - var(--size) - 235px)*.22),48px)}
+ gap:clamp(10px,calc((100svh - var(--size) - 162px)*.21),48px)}
 header,footer{display:grid;justify-items:center;align-content:center}
-header{gap:10px;color:var(--gold)}
-.route{width:clamp(135px,calc(var(--size) * .42),210px);overflow:visible}
-time{font:clamp(11px,calc(var(--size)*.028),14px) Plex,monospace;letter-spacing:.28em;padding-left:.28em}
+header{color:var(--gold)}
+.route{width:clamp(118px,calc(var(--size) * .39),210px);overflow:visible}
 #art{position:relative;width:var(--size);height:var(--size);display:block;border-radius:10%;user-select:none}
 #particles,#code{display:block;position:absolute;inset:0;width:100%;height:100%}
 #code{opacity:0;pointer-events:none;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 /* Long-press uses the native image. The live pixels stay on top visually. */
 .ready #code{pointer-events:auto}
-h1{font:italic min(calc(var(--size)*.114),10vw)/1.12 Instrument,Georgia,serif;letter-spacing:-.012em;
+h1{font:italic min(calc(var(--size)*.137),12.6vw)/1.12 Instrument,Georgia,serif;letter-spacing:-.012em;
  white-space:nowrap;margin:0;text-shadow:0 2px 25px #ffc97822}
 h1 em{color:var(--gold)}
-footer{gap:clamp(16px,3.6vh,36px)}
-.controls,.actions,#show{display:flex;justify-content:center;align-items:center}
-.controls{height:46px;position:relative}
-.actions{gap:clamp(7px,3.5vw,19px)}
-#show,.action{height:44px;padding:0 21px;gap:10px;color:var(--mint);border:1px solid #7ae8d44d;
- background:#0f2f3647;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;
- font-size:13px;letter-spacing:.1em;transition:background .25s,border-color .25s}
-.action{padding:0 18px;gap:6px}
-.choice{border-color:transparent;color:#c5d2d6;background:none;padding:0 3px;letter-spacing:.06em}
+footer{gap:clamp(10px,2.5vh,26px)}
+.actions{display:flex;justify-content:center;align-items:center;gap:12px;min-height:44px;
+ opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#art.ready + footer .actions{opacity:1;visibility:visible}
+.actions>*{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+ color:var(--mint);background:#0f2f3647;border:1px solid #7ae8d43d}
+.actions svg{width:18px;height:18px}
 [hidden]{display:none!important}
-@media(hover:hover){#show:hover,.action:hover{background:#17434488;border-color:#85fce1ab}.choice:hover{color:white;background:none;border-color:transparent}}
-@media(max-width:350px){.actions{gap:5px}.actions a{padding:0 11px}}
+@media(hover:hover){.actions>*:hover{background:#17434488;border-color:#85fce1ab}}
+@media(max-height:680px){main{--size:min(96vw,65svh,calc(100svh - 182px))}}
 @media(max-height:560px) and (orientation:landscape){
  main{--size:min(86svh,48vw);display:grid;grid-template-columns:auto 45vw;gap:5vh 0}
  header{align-self:end}#art{grid-column:1;grid-row:1 / 3}
- footer{align-self:start}h1{font-size:5.1vw}.route{width:117px}
- .action,#show{font-size:12px;padding:0 11px}.actions{gap:5px}.choice{padding:0}
+ footer{align-self:start}h1{font-size:6.6vw}.route{width:117px}
 }
-@media(max-width:640px) and (orientation:landscape) and (max-height:560px){
- .choice svg{display:none}
-}
-@media(max-height:630px) and (orientation:portrait){main{--size:min(96vw,55svh)}footer{gap:14px}}
+@media(prefers-reduced-motion:reduce){.actions{transition:none}}
 
 #pause{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;color:var(--gold);display:grid;place-items:center}
 #pause .track{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--remaining,1))*100);transform:rotate(-90deg);transform-origin:50% 50%}
@@ -73,31 +66,23 @@ footer{gap:clamp(16px,3.6vh,36px)}
       <path d="M5 22l1.2 4.8L11 28l-4.8 1.2L5 34l-1.2-4.8L0 28l3.8-1.2zM187 22l1.2 4.8L192 28l-3.8 1.2L187 34l-1.2-4.8L181 28l4.8-1.2z"/>
       <path d="M96 1c1.1 0 2 2.8 2 5v6l12 8v2l-12-4v8l4 3v1.5l-6-1.6-6 1.6V29l4-3v-8l-12 4v-2l12-8V6c0-2.2.9-5 2-5Z" transform="rotate(32 96 16)"/>
     </svg>
-    <time datetime="2026-12-26">26 DEC 2026</time>
   </header>
   <button id="art" type="button" aria-label="将生日蛋糕变成手账二维码">
     <canvas id="particles" aria-hidden="true"></canvas>
     <img id="code" alt="Bobby in Transit 手账二维码" draggable="false">
   </button>
   <footer>
-    <h1 lang="en">Happy Birthday, <em>Bobby!</em></h1>
-    <div class="controls">
-      <button id="show" type="button" hidden>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM9.4 12V9.4H12m3-.7V12h-2.5v3H9.4m5.6-1.6v2.3"/>
-        </svg>轻触蛋糕，查看二维码
+    <h1 lang="en">Happy <em>Birthday</em></h1>
+    <div class="actions" inert>
+      <button id="back" type="button" aria-label="变回蛋糕">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2 1.8 5.2 5 8.4M2 5.2h8a4 4 0 1 1 0 8H6"/></svg>
       </button>
-      <div class="actions">
-        <button class="action choice" id="back" type="button" hidden>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2 1.8 5.2 5 8.4M2 5.2h8a4 4 0 1 1 0 8H6"/></svg>变回蛋糕
-        </button>
-        <button class="action choice" id="swap" type="button" hidden>
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/></svg><span>白底码</span>
-        </button>
-        <a class="action" href="https://toooonyliu.github.io/bobby-journal/">打开手账
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-        </a>
-      </div>
+      <button id="swap" type="button" aria-label="切换到白底码">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/></svg>
+      </button>
+      <a href="https://toooonyliu.github.io/bobby-journal/" aria-label="打开手账">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
     </div>
   </footer>
 </main>
@@ -206,7 +191,7 @@ function setTheme(light) {
   positive=light;
   qr=makeQR(light);
   code.src=qr.toDataURL();
-  swap.querySelector('span').textContent=light?'深底码':'白底码';
+  swap.setAttribute('aria-label',light?'切换到深底码':'切换到白底码');
 }
 setTheme(false);
 
@@ -344,7 +329,7 @@ function bind(direction){
         const cols=Math.ceil((row+1)*n/rows)-first;
         const w=(step-1)/cols,h=(step-1)/rows;
         const u=t.x-center+(i-first+.5-cols*.5)*w;
-        a.w=w;a.h=h;a.t=t;
+        a.w=w;a.h=h;a.t=t;a.lead=i===0;
         a.tx=u*cos(arc);a.tz=direction*u*sin(arc);
         a.ty=t.y-center+(row+.5-rows*.5)*h;
       });
@@ -404,14 +389,22 @@ async function prepareType(){
   }
 }
 
+function moduleFace(c,t,cx,cy,w,h,slope){
+  const x=cx-w/2,y=cy-(h+slope)/2;
+  c.fillStyle=positive?t.ink:t.color;
+  if(!slope)c.fillRect(x,y,w,h);
+  else {
+    c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y+slope);
+    c.lineTo(x+w,y+h+slope);c.lineTo(x,y+h);c.fill();
+  }
+}
 function draw(c,turn,ms) {
   const returning=turn>1;
   const q=returning?2-turn:turn;
   c.save();c.clearRect(0,0,S,S);
   const settle=ease((q-.65)/.31);
   if(settle>0)paper(c,positive,settle);
-  // One yaw matrix for the entire mesh. 0 -> 120 degrees and -120 -> 0
-  // keep the same direction through the pause. No spin in the screen plane.
+  // The entire mesh uses one angle. Negative q starts the drift left of centre.
   const yaw=arc*(returning?-q:q),co=cos(yaw),si=sin(yaw);
   const shape=ease((q-reveal)/(aligned-reveal)),flatten=ease((q-.66)/.34);
   const pitch=tilt*(1-flatten), solid=ease((q-.485)/(aligned-.485));
@@ -426,16 +419,13 @@ function draw(c,turn,ms) {
       const scale=1+z/focal;
       const w=dx*(2*scale-1)*(step-1),h=scale*(step-1);
       const slope=dz*(pitch*(2*scale-1)+v/focal)*(step-1);
-      const x=dx*u*scale-w/2,y=(v+pitch*z)*scale-(h+slope)/2;
-      c.fillStyle=positive?t.ink:t.color;
-      if(q===1)c.fillRect(x,y,w,h);
-      else{
-        c.beginPath(); c.moveTo(x,y); c.lineTo(x+w,y+slope);
-        c.lineTo(x+w,y+h+slope); c.lineTo(x,y+h); c.fill();
-      }
+      moduleFace(c,t,dx*u*scale,(v+pitch*z)*scale,w,h,slope);
     }
     c.restore();return;
   }
+  // Merge each cluster into one projected face before batching the QR.
+  const join=ease((q-.665)/(aligned-.665));
+  const targetCos=cos(arc),targetSin=(returning?-1:1)*sin(arc);
   const path=paths[+returning];
   const rubyX=234*co, rubyZ=234*si, shift=62*si;
   const flameColor='#ffb92d';
@@ -450,12 +440,18 @@ function draw(c,turn,ms) {
     const p=a.p;
     if(!a.t && q>=sideView)continue;
     const u=a.t?shape:0;
-    const x=u?mix(p.x,a.tx,u):p.x,z=u?mix(p.z,a.tz,u):p.z;
+    let x=p.x,y=p.y,z=p.z;
+    if(u){
+      const col=a.t.x-center;
+      x=mix(x,mix(a.tx,col*targetCos,join),u);
+      z=mix(z,mix(a.tz,col*targetSin,join),u);
+      y=mix(y,mix(a.ty,a.t.y-center,join),u);
+    }
     const depth=z*co-x*si;
     a.depth=depth;
     const scale=1+depth/focal;
     a.x=center+(x*co+z*si)*scale;
-    a.y=center+((u?mix(p.y,a.ty,u):p.y)+pitch*depth)*scale;
+    a.y=center+(y+pitch*depth)*scale;
     const facing=p.nz*co-p.nx*si;
     let light=1;
     if(p.nz||p.nx){
@@ -494,9 +490,13 @@ function draw(c,turn,ms) {
     }
     if(solid>0){
       c.globalAlpha=a.power*solid;
-      c.fillStyle=positive?a.t.ink:a.t.color;
-      const w=a.w*skew*(1+2*a.depth/focal)+.75,h=a.h*(1+a.depth/focal)+.75;
-      c.fillRect(a.x-w/2,a.y-h/2,w,h);
+      const density=1+2*a.depth/focal;
+      const merge=join*(a.lead?1:.6);
+      const size=(step-1)*merge;
+      const w=(a.w*(1-merge)+size)*skew*density+.75*(1-join);
+      const h=(a.h*(1-merge)+size)*(1+a.depth/focal)+.75*(1-join);
+      const slope=(returning?-1:1)*sin(arc*(1-q))*(pitch*density+(a.t.y-center)/focal)*size;
+      moduleFace(c,a.t,a.x,a.y,w,h,slope);
     }
   }
   c.restore();
@@ -521,35 +521,58 @@ function drawSky(ms,w,h) {
   }
   stars.globalAlpha=1;
 }
-const show=byId('show'),back=byId('back'),actions=back.parentNode,pause=byId('pause');
-const holds=[3400,6000], turnDuration=2100;
-let paused=reduce.matches, moving=false, page=0, progress=0, elapsed=0;
-let last=0, lastSky=-1000, lastCake=-1000, raf=0;
-let width=0,height=0,clock=0;
+const back=byId('back'),actions=back.parentNode,pause=byId('pause');
+const holds=[4000,6000], turnDuration=2400;
+const scanAt=holds[0]+turnDuration, leaveAt=scanAt+holds[1];
+const cycle=leaveAt+turnDuration;
+// At rest the face passes through the front at 9 degrees/second.
+// Angles are expressed in units of the 120-degree turn to the QR plane.
+const drift=.15, rate=2*drift/holds[0];
+function approach(t,start,speed) {
+  // Integrate a smooth speed ramp. Join the drift at its current speed,
+  // coast through the complex part of the morph, then stop for scanning.
+  const ramp=.32, initial=speed*turnDuration;
+  const cruise=(1-start-initial*ramp/2)/(1-ramp);
+  const area=x=>x*x*x*(1-x*.5);
+  if(t<ramp)return start+initial*t+(cruise-initial)*ramp*area(t/ramp);
+  if(t>1-ramp)return 1-cruise*ramp*area((1-t)/ramp);
+  return start+initial*ramp/2+cruise*(t-ramp/2);
+}
+function cycleTurn(ms,start=drift,speed=rate){
+  if(ms<holds[0])return -drift+rate*ms;
+  if(ms<scanAt)return approach((ms-holds[0])/turnDuration,start,speed);
+  if(ms<leaveAt)return 1;
+  return 2-approach((cycle-ms)/turnDuration,drift,rate);
+}
+
+let paused=reduce.matches, moving=false, page=0;
+let elapsed=0, startAngle=drift, startRate=rate;
+let last=0,lastSky=-1000,raf=0,width=0,height=0,clock=0;
 function updateControls() {
-  const qrUp=page===1;
-  const focus=document.activeElement;
-  const follow=focus===show || actions.contains(focus);
+  const qrUp=page===1 && !moving;
+  if(!qrUp && actions.contains(document.activeElement))art.focus({preventScroll:true});
   art.classList.toggle('ready',qrUp);
-  show.hidden=qrUp;
-  actions.hidden=!qrUp;
+  actions.inert=!qrUp;
   art.setAttribute('aria-label',qrUp?'手账二维码，轻触变回蛋糕':'将生日蛋糕变成手账二维码');
-  if(follow)(qrUp?back:show).focus({preventScroll:true});
 }
 function updatePause() {
   pause.classList.toggle('paused',paused);
-  pause.title=paused?'自动循环':'暂停循环';
-  pause.setAttribute('aria-label',pause.title);
+  pause.setAttribute('aria-label',paused?'自动循环':'暂停循环');
 }
-function finish() {
-  page=1-page;progress=page;moving=false;elapsed=0;
+function finish(carry=0) {
+  page=1-page;moving=false;
+  elapsed=paused?0:carry;
   updateControls();
 }
-function advance() {
-  if(moving)return;
-  moving=true; elapsed=0;
-  art.classList.remove('ready');
+function advance(manual=false) {
+  if(!page){
+    startAngle=manual?cycleTurn(elapsed):drift;
+    startRate=paused?0:rate;
+  }
+  moving=true;
+  elapsed=manual?0:elapsed-holds[page];
   if(reduce.matches)finish();
+  else updateControls();
 }
 function frame(now,force=false) {
   raf=0;
@@ -559,19 +582,16 @@ function frame(now,force=false) {
   if(!paused || moving)elapsed+=dt;
   if(!reduce.matches)clock+=dt;
   if(!moving && !paused && elapsed>=holds[page]){advance();force=true;}
-  if(moving && elapsed>=turnDuration){finish();force=true;}
+  if(moving && elapsed>=turnDuration){finish(elapsed-turnDuration);force=true;}
   if(force || clock-lastSky>58){drawSky(clock,width,height);lastSky=clock;}
-  if(moving) {
-    // Start and settle at zero speed, keeping the same spin direction on both legs.
-    const phase=ease(elapsed/turnDuration);
-    progress=page?1-phase:phase;
-    draw(ctx,page ? 2-progress : progress,clock);
-  } else if(force || (!page && clock-lastCake>=32)) {
-    draw(ctx,page,clock);lastCake=clock;
+  if(force || moving || (!page && !reduce.matches && !paused)) {
+    const offset=page?(moving?leaveAt:scanAt):(moving?holds[0]:0);
+    const turn=reduce.matches?page:cycleTurn(offset+elapsed,startAngle,startRate);
+    draw(ctx,turn,clock);
   }
   const remaining=paused || moving?1:1-elapsed/holds[page];
   pause.style.setProperty('--remaining',remaining);
-  if(!document.hidden && (!reduce.matches || !paused))raf=requestAnimationFrame(frame);
+  if(!document.hidden && (!paused || moving))raf=requestAnimationFrame(frame);
 }
 function refresh(){
   cancelAnimationFrame(raf);last=0;frame(performance.now(),true);
@@ -588,16 +608,15 @@ function resize() {
 }
 function toggle() {
   if(moving)return;
-  advance();refresh();
+  advance(true);refresh();
 }
-for(const button of [art,show,back])button.addEventListener('click',toggle);
+for(const button of [art,back])button.addEventListener('click',toggle);
 swap.addEventListener('click',()=>{
   if(moving)return;
   setTheme(!positive);elapsed=0;refresh();
 });
 pause.addEventListener('click',()=>{
   paused=!paused;
-  if(!moving)elapsed=0;
   updatePause();refresh();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && page)toggle();});
@@ -608,7 +627,7 @@ reduce.addEventListener('change',()=>{
   if(moving)finish();
   updatePause();refresh();
 });
-back.hidden=false;swap.hidden=false;pause.hidden=false;
+pause.hidden=false;
 updateControls();updatePause();resize();
 document.fonts.load('22px Plex').then(prepareType,prepareType);
 
