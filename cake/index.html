@@ -366,6 +366,12 @@ const glows=['#55ffca','#ffbf4a','#ff526c','#71cfff'].map(color=>{
   halo(s.getContext('2d'),32,32,32,color,1);
   return s;
 });
+// Accumulate the soft light on a small surface, then blend it in one pass.
+// Only the glow is downsampled. Tile edges and the QR remain at display resolution.
+const lightMap=surface(S/6);
+const lightCtx=lightMap.getContext('2d',{willReadFrequently:true});
+lightCtx.scale(1/6,1/6);
+lightCtx.globalCompositeOperation='lighter';
 function gleam(c,idx,x,y,r,a) {
   c.globalAlpha=a;c.drawImage(glows[idx],x-r,y-r,r*2,r*2);
 }
@@ -408,13 +414,16 @@ function draw(c,turn,ms) {
       }
     }
   }
-  c.globalCompositeOperation='lighter';
+  lightCtx.clearRect(0,0,S,S);
   for(const p of particles) {
     const {x,y}=p;
     const flame=p.pixel.flame ? .12+.032*sin(ms*.009+p.pixel.x):0;
     const power=(.022+flame)*(1-q)**3+(.06+.1*p.depth)*bloom;
-    if(power>.003)gleam(c,p.glow,x,y,mix(72,p.size*3.6,bloom),power);
+    if(power>.003)gleam(lightCtx,p.glow,x,y,mix(72,p.size*3.6,bloom),power);
   }
+  c.globalCompositeOperation='lighter';
+  c.globalAlpha=1;
+  if(q!==1)c.drawImage(lightMap,0,0,S,S);
   c.globalCompositeOperation='source-over';
   for(const p of particles) {
     const px=p.pixel;
