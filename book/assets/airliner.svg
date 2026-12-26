@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 323" width="452" height="323">
+<defs>
+  <pattern id="scratch" width="4.5" height="5.1" patternUnits="userSpaceOnUse">
+    <path d="M-.15 5.3 4.7-.2" stroke="#363321" stroke-opacity=".61" stroke-width=".83"/>
+  </pattern>
+  <pattern id="windows" width="8.3" height="8" patternUnits="userSpaceOnUse">
+   <rect x="1.2" y=".85" width="3.75" height="5.3" rx="1.6" fill="#25261e"/>
+  </pattern>
+  <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+   <stop stop-color="#c6bfa5"/><stop offset=".13" stop-color="#faf8e9"/><stop offset=".45" stop-color="#fffdee"/><stop offset=".78" stop-color="#ddd9bf"/><stop offset="1" stop-color="#aca88d"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0" x2=".85" y1=".3" y2=".1">
+   <stop stop-color="#d8cfb5"/><stop offset=".6" stop-color="#f9f5df"/><stop offset="1" stop-color="#eae6cf"/>
+  </linearGradient>
+  <path id="tailplane" d="M-151-12Q-173-31-197-53L-209-54Q-212-54-211-51L-189-11 M-150 10Q-180 41-192 52L-207 52L-183 7Z"/>
+  <path id="far" d="M-74-12Q-53-29-52-35L-39-62L-19-131L-23-147Q-23-150-19-149L-8-136L53-12Z"/>
+  <path id="near" d="M55 12Q51 21 40 31L-65 144L-80 151Q-85 151-82 147L-76 136L-45 58L-51 13Z"/>
+  <path id="fin" d="M-115-11L-139-20L-194-69L-208-70L-193-16Q-164-11-115-11Z"/>
+  <path id="fuselage" d="M-199-4Q-171-17-130-19Q-53-21 148-20Q169-20 185-10C201-6 215 3 202 11Q187 21 154 21L-114 20C-141 20-182 10-199 2Q-204-1-199-4Z"/>
+  <path id="nacelle" d="M-26-7L-13-11Q-9-15 14-14C27-14 27 14 15 14Q-10 14-16 10L-27 7L-34 4L-34-4Z"/>
+  <g id="motor">
+   <use href="#nacelle" fill="url(#body)" stroke-width="2.6"/>
+   <path d="M-32-4L-21-6L-21 6L-32 5Z" fill="#625f4b"/>
+   <path d="M-15-11Q-20-1-15 9L4 13Q-4 6-2-13Z" fill="#666d45" stroke-width="1.2"/>
+   <path d="M-10-11Q-14-5-10 7" fill="none" stroke="#ebe4c9" stroke-width="2"/>
+   <path d="M-14 5L12 9L17 14L-11 11Z" fill="url(#scratch)" stroke="none"/>
+   <ellipse cx="15" cy=".2" rx="6.9" ry="13.5" fill="#eae6d2" stroke-width="1.35"/>
+   <ellipse cx="16" cy=".7" rx="4.65" ry="10.7" fill="#25271f" stroke-width=".9"/>
+   <path d="M14 6Q19 4 18-7" stroke="#a39f86" fill="none" stroke-width="1.15"/>
+  </g>
+</defs>
+<g transform="translate(235 145) scale(.946) rotate(-23)" stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="#fffbee" fill="#fffbee" stroke-width="19">
+  <use href="#far"/><use href="#near"/><use href="#fuselage"/><use href="#fin"/><use href="#tailplane"/>
+  <use href="#nacelle" x="40" y="-58"/><use href="#nacelle" x="26" y="69"/>
+ </g>
+ <g stroke="#29291f" stroke-width="2.95">
+  <use href="#tailplane" fill="#e5e2cc"/>
+  <path d="M-202-51L-180-9M-199 50L-179 13M-193 43L-201 43M-201-43L-186-43" stroke-width="1.28" fill="none"/>
+  <path d="M-203 47L-188 47L-194 52L-205 52ZM-206-46L-190-46L-197-52L-209-53Z" fill="#677047" stroke-width="1.5"/>
+  <use href="#motor" x="40" y="-58"/>
+  <use href="#far" fill="url(#wing)"/>
+  <path d="M-19-132L-8-134L-18-148L-22-148Z" fill="#747952" stroke-width="1.55"/>
+  <path d="M-51-21L-32-70L-15-129L-8-131M-5-119L39-21M-51-37L38-38M-38-66L23-67M-31-90L11-91M-22-119H-1" fill="none" stroke-width="1.02"/>
+  <path d="M-44-40L-38-58L-26-85L-14-128L-20-127L-42-54L-55-34Z" fill="url(#scratch)" stroke="none"/>
+  <path d="M-24-109L3-110L-1-119L-22-118Z" fill="#72794c" stroke-width="1.1"/>
+  <path d="M-24-104L4-105" stroke="#a24c36" stroke-width="3"/>
+  <path d="M-41-50L-49-50M-33-79L-39-79M-24-103L-31-103" stroke-width="2.1"/>
+  <path d="M-176-14L-136-14L-120-21L-145-20Z" fill="#a7a88a" stroke-width="1.6"/>
+  <use href="#fuselage" fill="url(#body)"/>
+  <path d="M-194 1Q-139 12-111 12L154 14Q187 14 204 8Q184 21 148 19L-111 18C-141 18-176 10-194 1Z" fill="url(#scratch)" stroke="none"/>
+  <path d="M-193-5L-133-6L169-5L171-1L-122-1L-194-3Z" fill="#933e2e" stroke="none"/>
+  <path d="M-182-9Q-151-16-86-15M-54-16L-16-16M86-16L146-16Q165-16 174-12M169 15L184 13" fill="none" stroke-width="1.08" opacity=".72"/>
+  <path d="M-168-4L-113-8L-112 11L-140 9Z" fill="#737952" stroke="none"/>
+  <path d="M-125-5L-115-6M-122-2H-116" fill="none" stroke="#f9f4d7" stroke-width="1.2"/>
+  <path d="M-126-11Q-126 4-120 10L-114 12L-112-11" fill="url(#scratch)" stroke-width="1"/>
+  <path d="M-104 0H-18V7H-104ZM4 0H142V7H4Z" fill="url(#windows)" stroke="none"/>
+  <path d="M169-5L175-11L182-9L177-4ZM181-4L186-9L198-3L195 0Z" fill="#272a21" stroke-width="1.48"/>
+  <path d="M154-7q-4 1-4 9v9h8l1-13q0-5-5-5ZM-115-5v14l7 2v-16ZM-12-4l-1 14h8l-1-14Z" fill="#eee9d2" stroke-width="1.3"/>
+  <path d="M154 1v2M-111 0v2M-9 1v2" stroke-width="2.45"/>
+  <path d="M-64-21l-4-4M101-21l-1-4" stroke-width="2.1"/>
+  <use href="#fin" fill="#676e44"/>
+  <path d="M-191-14L-206-67L-199-65L-181-13Z" fill="url(#scratch)" stroke-width="1.3"/>
+  <path d="M-197-30L-163-40L-157-34L-195-23Z" fill="#f9f5df" stroke="none"/>
+  <path d="M-196-22L-154-33L-150-30L-195-19Z" fill="#a84935" stroke="none"/>
+  <path d="M-188-15L-146-14M-192-63L-174-46" fill="none" stroke-width="1.22" stroke="#333924"/>
+  <path d="M-48 17L-40 24L-37 54L-24 58L24 25L53 14" fill="#a8a388" stroke-width="1.5"/>
+  <use href="#near" fill="url(#wing)"/>
+  <path d="M47 14L-69 139M-74 136L-62 111L-32 59L-33 27L-48 15M-38 65L7 67M-56 88L-15 90M-67 115L-40 116M-72 133L-57 135M-31 34L34 36" fill="none" stroke-width="1.07"/>
+  <path d="M-73 135L-43 57L-48 22L-39 34L-37 58L-65 118Z" fill="url(#scratch)" stroke="none"/>
+  <path d="M-66 114L-40 115L-48 124H-70Z" fill="#70784d" stroke-width="1.1"/>
+  <path d="M-63 109L-36 110" stroke="#9e4d38" stroke-width="3"/>
+  <path d="M-75 138L-64 144L-81 150Z" fill="#686f46" stroke-width="1.2"/>
+  <path d="M-49 51L-38 51M-56 77L-47 78M-67 103L-57 103" stroke-width="2.2"/>
+  <path d="M-13 65L-5 55L18 51L28 55L22 67Z" fill="#b6b299" stroke-width="1.7"/>
+  <use href="#motor" x="26" y="69"/>
+ </g>
+</g>
+</svg>

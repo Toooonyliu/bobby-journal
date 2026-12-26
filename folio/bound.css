@@ -1,0 +1,108 @@
+@font-face{font-family:Ink;src:url(../book/assets/ma-shan-zheng.woff2);font-display:swap}
+:is(#cover,#backCover){
+ position:absolute;left:50%;top:50%;width:var(--cw);height:calc(var(--cw) * 1.42);
+ transform:translate(-50%,-50%);transform-origin:0 50%;z-index:5;visibility:hidden;
+ text-align:left;cursor:pointer;color:#183448;border-radius:1% 3% 3% 1%;
+ box-shadow:0 2px 1px #5e523e,0 3px #f7e8c7,1px 5px #ae9983,1px 6px #f2e5c9,0 8px #61472a,-1px 10px #203343,0 26px 33px -5px #0b0c19aa,0 3px 10px #1915107a;
+}
+:is(#cover,#backCover) .linen{
+ width:100%;overflow:hidden;border-radius:inherit;isolation:isolate;
+ background:linear-gradient(90deg,#bfa77e40,transparent 27% 96%,#94855921),url(../book/assets/fibre.png) 50% 50%/85%,#ede6ce;
+ background-blend-mode:multiply,soft-light,normal;
+}
+.linen:before,.linen:after{content:"";position:absolute;inset:0;pointer-events:none}
+.linen:before{z-index:5;opacity:.35;background:repeating-linear-gradient(0deg,#582e162b 0 .18cqw,transparent .23cqw .59cqw),repeating-linear-gradient(90deg,#7a552633 0 .16cqw,#fff6 .18cqw .25cqw,transparent .29cqw .49cqw);mix-blend-mode:multiply}
+.linen:after{box-shadow:inset .25cqw .3cqw .3cqw #fffc, inset -.42cqw -.36cqw .29cqw #1a15144f,inset 0 0 3cqw #6f5e393b;border-radius:inherit;z-index:6}
+.cover-title{font:italic 27cqw/1 Book;letter-spacing:-.038em;top:6cqw;left:15cqw;color:#142f42;text-shadow:0 .26cqw #fffc,inset 0 1px #362c12}
+.cover-sub{top:34cqw;left:16.9cqw;font:3.6cqw/1 Mon;letter-spacing:.72cqw;color:#96472d}
+:is(#cover,#backCover) .hinge{inset:0 auto 0 0;width:9.3%;background:linear-gradient(90deg,#112a35,#325466 22%,#213e4c 63%,#142b38 79%,#0d2129 84%,#2e4f5f 89%,#253e4d);box-shadow:.55cqw 0 1cqw #42291044}
+.hinge:after{content:"";position:absolute;inset:0 .75cqw 0 auto;border-right:.21cqw dashed #f1d39d96}
+.elastic{inset:0 5% 0 auto;width:2.1%;background:repeating-linear-gradient(0deg,#78301f33 0 .2cqw,#f09c564a .22cqw .45cqw),#9a402b;box-shadow:.26cqw .3cqw .38cqw #2f1708a6,inset .22cqw 0 .3cqw #ffcb7859,inset -.21cqw 0 .3cqw #47160890;z-index:7}
+.cover-friends{bottom:-1%;left:2%;width:105%;filter:drop-shadow(.36cqw -.54cqw #fcf8ed) drop-shadow(-.44cqw -.16cqw #fcf8ed) drop-shadow(0 -.1cqw .48cqw #2e150a42)}
+.cover-friends img{width:100%;height:auto}
+.flight{stroke:#ad5739;stroke-width:.66;stroke-dasharray:1.1 2.1}
+#desk:is(.closed,.ended) #book{visibility:hidden;opacity:0;pointer-events:none}
+#desk.closed #cover{visibility:visible}
+#desk:not(.closed) #cover{pointer-events:none}
+body:has(#desk:is(.closed,.ended)) #layout{visibility:hidden}
+body:has(#desk:is(.closed,.ended)) #status small{display:none}
+.page .atlas-sheet{width:200%;height:100%;top:0;left:0}
+.page .half-1{left:-100%}
+.atlas-sheet img{width:100%;display:block;pointer-events:none}
+.atlas-sheet button{position:absolute;border-radius:46%}
+.atlas-sheet button:is(:hover,:focus-visible){background:#fcce5a4d;box-shadow:0 0 8px #ffde808a}
+.atlas-sheet.overview{position:relative;width:100%;background:#f8f1df;border-radius:4px}
+#inside:has(.overview){padding:0 4px 18px}
+#inside .destinations{gap:5px 17px}
+#inside .destinations button{min-height:34px}
+#inside h2{margin-bottom:14px}
+#backCover{transform-origin:100% 50%;border-radius:3% 1% 1% 3%}
+#backCover .hinge{right:0;left:auto;transform:scaleX(-1)}
+#backCover .elastic{left:5%;right:auto}
+#desk.ended #backCover{visibility:visible}
+#desk:not(.ended) #backCover{pointer-events:none}
+#backCover .exlibris{width:36%;height:auto;top:39%;left:31%;color:#24475a;stroke-width:1.4;opacity:.92;filter:drop-shadow(0 .32cqw #fff7df)}
+.dedication{inset:0;text-align:center;font-family:Ink,"Kaiti SC",serif;color:#213748;pointer-events:none}
+.dedication h2{font:normal 12.6cqw/1.1 Book,serif;letter-spacing:-.018em;transform:rotate(-4deg);margin:21cqw 0 0}
+.dedication em{font:normal 14cqw/1 Hand,cursive;color:#ab4128}
+.dedication p{position:absolute;right:20cqw;top:62cqw;writing-mode:vertical-rl;font-size:5.3cqw;line-height:1.93;letter-spacing:.65cqw;white-space:nowrap;margin:0}
+.dedication time{position:absolute;left:13cqw;bottom:17cqw;font:5.2cqw/1 Hand;letter-spacing:.25cqw;color:#324655}
+.signature{position:absolute;right:26cqw;top:112cqw;font:7cqw/1 Ink,"Kaiti SC",serif;color:#a23a23;border:.42cqw solid;border-radius:12% 8% 14% 10%;padding:.5cqw .55cqw .6cqw;transform:rotate(-5deg)}
+.page .pic[data-media="u15"] img{object-fit:contain}
+@media(max-width:740px) and (min-height:521px){
+ body:has(#desk:is(.closed,.ended)) #desk{top:calc(var(--head) + env(safe-area-inset-top));bottom:calc(var(--foot) + env(safe-area-inset-bottom))}
+ body:has(#desk:is(.closed,.ended)) footer{bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:420px){.page .switch-light,.page .unfold{width:16cqw;height:16cqw}.page .switch-light svg,.page .unfold svg{width:8cqw;height:8cqw}.page .unfold{top:124cqw}}
+.page .cab-cut{inset:0;pointer-events:none}
+.cab-cut button{position:absolute;transform:rotate(var(--r));display:block}
+:is(#cover,#backCover) .sketch{mix-blend-mode:multiply}
+:is(#cover,#backCover) .cover-title{text-shadow:-.12cqw -.12cqw #1117228a,.14cqw .18cqw #fff8}
+:is(#cover,#backCover) .flight{stroke:#924831}
+.transit-slip{pointer-events:none;background:repeating-linear-gradient(45deg,#72593a0b 0 .12cqw,transparent .14cqw 1cqw),#efc26a;box-shadow:.24cqw .3cqw .5cqw #34170557;mask:radial-gradient(circle at 86% 0,transparent 1.2cqw,black 1.32cqw) top/100% 51% no-repeat,radial-gradient(circle at 86% 100%,transparent 1.2cqw,black 1.32cqw) bottom/100% 51% no-repeat}
+.transit-slip b{position:absolute;font:5cqw/1 Hand,"Songti SC",serif;top:15%;left:9%;color:#353946}
+.transit-slip svg{position:absolute;bottom:14%;left:0;width:84%;fill:#fff9e6;stroke:#244864;stroke-width:5}
+.transit-slip:after{content:"";position:absolute;inset:0 5% 0 86%;border-left:.22cqw dashed #403526;box-shadow:1cqw 0 #2d3a45}
+.page .deckle{background:#f8edda;clip-path:polygon(0 11%,9% 12%,16% 8%,23% 9%,25% 7%,34% 8%,37% 6%,44% 8%,49% 6%,61% 7%,69% 2%,76% 4%,80% 2%,88% 4%,100% 0,100% 100%,0 100%)}
+.page .snow-note{overflow:hidden}
+.page .snow-note img{transform:scale(1.48);filter:brightness(1.2)}
+.atlas-sheet button:before{content:"";position:absolute;inset:-25% -4%}
+
+/* A cream enlarger mat. No part of the image is hidden behind the mounts. */
+#viewer::backdrop{background:radial-gradient(ellipse at 46% 40%,#273249ee,#101624f7);backdrop-filter:blur(14px)}
+#viewer{--lip:clamp(8px,1.75vmin,20px);--border-note:clamp(44px,7vmin,72px);--room:min(86vw,100vw - 124px);--high:88dvh}
+#viewer figure>.print-mat{
+ position:relative;padding:var(--lip) var(--lip) 0;max-width:none;max-height:none;color:#21394b;
+ background:#f5efdf url(../book/assets/fibre.png) center/410px;background-blend-mode:soft-light;
+ box-shadow:inset 0 1px 2px #fff,0 1px 0 #a2957d,0 2px 0 #fcf4d9,0 7px 11px #070b1655,0 28px 65px #01091b99;
+ border-radius:2px;isolation:isolate
+}
+.print-mat::before{
+ content:"";position:absolute;left:50%;top:0;width:clamp(70px,15vmin,160px);height:clamp(14px,3.2vmin,30px);
+ transform:translate(-50%,-54%) rotate(-3deg);background:repeating-linear-gradient(118deg,#a34a38 0 9px,#f3e3be 9px 17px,#254862 17px 26px,#f3e3be 26px 34px);
+ clip-path:polygon(1% 0,100% 0,98.4% 14%,100% 33%,99% 58%,100% 75%,98.7% 100%,0 100%,1% 74%,0 52%,1.7% 26%,0 9%);
+ opacity:.85;pointer-events:none
+}
+#viewer .exposure>*{
+ max-width:calc(var(--room) - var(--lip)*2);max-height:calc(var(--high) - var(--lip) - var(--border-note));object-fit:contain;display:block;margin:auto
+}
+#viewer .exposure img{box-shadow:none}
+#viewer .exposure video{cursor:auto}
+.print-mat figcaption{height:var(--border-note);display:flex;gap:clamp(6px,1.3vmin,14px);align-items:center;padding:0 1%}
+.print-mat figcaption span{font:clamp(20px,3.8vmin,35px)/1 Hand,Ink,cursive;transform:rotate(-3deg)}
+.print-mat figcaption i{border-bottom:1px dashed #9f745588;flex:1}
+.print-mat figcaption svg{width:clamp(16px,2.2vmin,26px);transform:rotate(-19deg);color:#a74632}
+.print-mat figcaption small{font:clamp(10px,1.5vmin,14px)/1 Mon;letter-spacing:.03em;white-space:nowrap}
+.print-mat figcaption small:empty{display:none}
+@media(max-width:740px) and (min-height:521px){
+ #viewer{--room:94vw;--high:calc(100dvh - max(166px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 116px))}
+ #viewer .prev,#viewer .next{bottom:max(18px,env(safe-area-inset-bottom));top:auto}
+ #viewer .prev{left:26%}#viewer .next{right:26%}
+}
+@media(max-height:520px){
+ #viewer{--high:90dvh;--border-note:32px;--room:calc(100vw - 110px)}
+ #viewer .prev,#viewer .next{bottom:auto;top:45%}
+ .print-mat figcaption span{font-size:17px}
+ .print-mat figcaption i,.print-mat figcaption svg{display:none}
+ .print-mat figcaption{justify-content:space-between}
+}

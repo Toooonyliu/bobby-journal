@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 1100">
+<defs>
+ <pattern id="streets" width="58" height="89" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+  <path fill="#e4dcc2" d="M0 0H58V89H0z"/>
+  <path stroke="#fffcf1" fill="none" d="M0 0H58V89H0Z M19 0V89 M39 0V89" stroke-width="4"/>
+ </pattern>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#8a7566"/></pattern>
+ <g id="stop"><circle fill="#f6f0d7" r="8" stroke="#423c35" stroke-width="3"/></g>
+</defs>
+<path fill="url(#streets)" d="M0 0H770V1100H0z"/>
+<path fill="#92baba" d="M400 0 129 539 56 650 0 673V784L107 683 195 554 495 0ZM739 0 526 384 486 512 269 745 186 767 151 813 117 804 103 765 0 906V1100H45L222 847 334 770 536 553 589 399 770 107V0"/>
+<path d="M612 0L497 202 434 166 532 0M242 634L198 707 230 722 274 654" fill="#92ab77"/>
+<g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M536 -10L182 641 145 740 145 886 596 1140" stroke="#315c9b"/>
+ <path d="M737 -30L421 521 381 625 283 732 217 761 145 740 0 641" stroke="#b9643a"/>
+ <path d="M545 -10L482 107 493 131 285 516 234 658 334 711 521 820 795 812" stroke="#b64435"/>
+ <path d="M832 788H497L276 655 345 491 586 61 635 -6" stroke="#2e7d71"/>
+ <path d="M196 749L276 655 334 620 402 501 450 480 535 525 587 390 636 356 769 431" stroke="#e69323"/>
+</g>
+<g>
+ <use href="#stop" x="145" y="740"/><use href="#stop" x="276" y="655"/>
+ <use href="#stop" x="334" y="620"/><use href="#stop" x="381" y="625"/>
+ <use href="#stop" x="285" y="516"/><use href="#stop" x="345" y="491"/>
+ <use href="#stop" x="493" y="131"/><use href="#stop" x="469" y="271"/>
+ <use href="#stop" x="587" y="390"/><use href="#stop" x="636" y="356"/>
+ <use href="#stop" x="721" y="402"/><use href="#stop" x="110" y="716"/>
+ <use href="#stop" x="145" y="886"/><use href="#stop" x="521" y="820"/>
+ <use href="#stop" x="355" y="1004"/><use href="#stop" x="471" y="1070"/>
+</g>
+<path d="M0 0H770V1100H0z" fill="url(#dots)" opacity=".4"/>
+</svg>

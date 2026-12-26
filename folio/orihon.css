@@ -1,0 +1,86 @@
+/* A single strip of controls under the book, leaving the sky uninterrupted. */
+:root{--head:clamp(9px,2.35dvh,25px);--foot:clamp(65px,9dvh,94px)}
+.air-table{opacity:.84}
+.air-land::before{opacity:.13}
+footer{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,34vw) minmax(0,1fr);
+ gap:2vw;color:#d5e0e9;
+ padding-inline:max(3.6vw,env(safe-area-inset-left)) max(3.6vw,env(safe-area-inset-right))
+}
+#status{justify-self:start;min-width:0;max-width:100%;text-align:left;gap:14px;align-items:baseline;padding-block:8px}
+#status span{font:clamp(19px,1.7vw,26px)/1.1 Book;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#status small{font:10px Mon;letter-spacing:.13em;color:#91a4b8;white-space:nowrap}
+#controls,.modes{display:flex;align-items:center;gap:8px}
+.progress{flex:1}
+.rail{flex:1;width:auto}
+.rail svg{width:18px;height:18px}
+.rail:not(:has(:focus-visible)){outline:0}
+.modes{justify-self:end;gap:clamp(0px,.5vw,10px)}
+.modes svg{width:18px;height:18px}
+#auto span{display:none}
+#layout svg{width:21px;height:21px}
+#flat{margin-left:8px;gap:9px;position:relative;padding-left:18px}
+#flat:before{content:"";position:absolute;left:0;width:1px;height:17px;background:#9eb5d255}
+#flat svg{width:23px;height:22px}
+#flat[aria-pressed=true]{color:#f4c483}
+body:has(#desk:is(.closed,.ended,.flat)) #layout{display:none}
+@media(max-width:1050px){
+ #status small{display:none}
+ #controls{gap:0}
+ #flat{margin-left:3px;padding-left:12px}
+}
+@media(max-width:740px) and (min-height:521px){
+ :root{--foot:110px;--head:4.5dvh}
+ footer{grid-template-columns:1fr auto;grid-template-rows:44px 46px;align-content:start;gap:4px 0;padding-inline:4vw}
+ #status{padding-left:7px;gap:9px}
+ #status span{font-size:21px}
+ #controls{grid-column:1/-1;grid-row:2}
+ .modes{grid-column:2;grid-row:1}
+ #flat{padding:0 5px 0 13px}
+ .modes button,#controls button{min-height:44px}
+ .progress{padding-inline:6px}
+}
+@media(max-height:520px){
+ :root{--head:5px;--foot:48px}
+ footer{padding-inline:max(1vw,env(safe-area-inset-left)) max(1vw,env(safe-area-inset-right));grid-template-columns:minmax(180px,1fr) auto;gap:2vw}
+ #status{display:none}
+ #controls{max-width:440px;width:100%;justify-self:center}
+ .modes{gap:0}
+}
+@media(max-width:470px) and (max-height:520px){
+ #full,#auto{display:none}
+ .progress{gap:9px}
+}
+@media(max-width:355px){.modes button{min-width:34px}#flat{gap:5px}#status span{font-size:18px}}
+/* A continuous full-width scrollport. The alternating mountain and valley
+   creases stay on the paper as it travels, including across panoramas. */
+#desk.flat{touch-action:pan-x pinch-zoom;overflow-clip-margin:0}
+.flat #back{display:none}
+.flat #book{
+ width:100%;overflow-x:auto;overflow-y:hidden;
+ touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain;
+ scrollbar-width:none;overflow-anchor:none;outline:none;
+ box-shadow:0 2px 2px #0004,0 22px 32px -12px #0007
+}
+.flat #book::-webkit-scrollbar{display:none}
+.flat #concertina{
+ position:relative;display:flex;width:max-content;height:100%;
+ padding-inline:calc((100vw - var(--w))/2);perspective:none
+}
+.flat #book .fold{
+ position:relative;flex:none;border-radius:0;content-visibility:auto;
+ box-shadow:none;backface-visibility:visible
+}
+.flat #book .fold:first-child{border-radius:5px 0 0 5px}
+.flat #book .fold:last-child{border-radius:0 5px 5px 0}
+.flat #book .fold:after{
+ background:linear-gradient(var(--toward,90deg),#34180445, #45260e16 2.7%,#41210c05 7%,transparent 15% 87%,#fff6d311 94%,#fffae342 99.6%,#614a2722);
+ box-shadow:inset 0 1px #ffffffe0,inset 0 -1px 1px #614a2755
+}
+.flat #book .fold.even:after{
+ background:linear-gradient(270deg,#2613004f,#41230b17 2.7%,#41210c04 7%,transparent 14% 90%,#fffde82e 99%,#fffeee77)
+}
+@media(pointer:coarse){
+ .flat #book{scroll-snap-type:x proximity}
+ .flat #book .fold{scroll-snap-align:center}
+}

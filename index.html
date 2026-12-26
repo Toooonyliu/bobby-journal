@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="book/assets/airliner.svg">
+<title>Bobby · In Transit　旅行手账</title>
+<link rel="stylesheet" href="folio/reader.css">
+<link rel="stylesheet" href="folio/journal.css">
+<link rel="stylesheet" href="folio/bound.css">
+<link rel="stylesheet" href="folio/air.css">
+<link rel="stylesheet" href="folio/flex.css">
+<link rel="stylesheet" href="folio/orihon.css">
+<script defer src="folio/contours.js"></script>
+<script defer src="folio/bound.js"></script>
+<script defer src="folio/pages.js"></script>
+<script defer src="folio/air.js"></script>
+<script defer src="folio/flex.js"></script>
+<script defer src="folio/reader.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="camera" viewBox="0 0 48 35"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 8L13 8 16 3Q21 2 28 3L31 8 43 8Q46 8 46 11L45 29Q45 32 42 32L5 32Q2 32 2 29L2 11Q2 9 3 8M6 8V5H11V8M35 12H41M3 15H11M36 16H45M4 26H10M37 26H44"/><circle cx="23" cy="19.5" r="10"/><circle cx="23" cy="19.5" r="6.6" stroke-width="1.6"/><path d="M19 19Q19 17 22 16"/></g></symbol>
+<symbol id="fan" viewBox="0 0 26 24"><path d="M2 5l7-2 8 3 7-2v15l-7 2-8-3-7 2zM9 3v15m8-12v15"/></symbol>
+<symbol id="turn" viewBox="0 0 26 24"><path d="M13 6c-3-2-7-3-11-2v15c4-1 8 0 11 2 3-2 7-3 11-2V4c-4-1-8 0-11 2v15"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="plane" viewBox="0 0 30 28"><path fill="currentColor" stroke="none" d="M1 6.8 4 7l4.5 4.4 4.6.1L9.5 0l3.3.25 6.6 11.1 6.4.2q6.4 2.2 0 4.4l-6.6.3-6.5 11.3-3.3.3 3.7-11.7H8.6L4 21H1l2-7z"/></symbol>
+
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+<symbol id="leaves" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/></symbol>
+<symbol id="one" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/></symbol>
+</defs></svg>
+<main id="desk" class="closed" tabindex="0" aria-label="旅行手账，点击封面打开，可以左右拖动，或按方向键翻阅">
+ <button id="cover" aria-label="翻开手账，查看旅行地图"></button>
+ <button id="backCover" aria-label="翻开封底，回到生日页" inert>
+  <div class="page linen">
+   <div class="hinge"></div><div class="elastic"></div>
+   <svg class="exlibris" aria-hidden="true" viewBox="0 0 170 150">
+    <g stroke-width="1.7" transform="rotate(-12 86 75)">
+     <circle cx="84" cy="75" r="59"/><circle cx="84" cy="75" r="55.5" stroke-width=".8"/>
+     <path d="M28 75h112M34 52q47 12 100 0M33 98q45-11 102 0M84 19v112M84 19c-48 14-48 98 0 112 48-14 48-98 0-112Z" opacity=".6" stroke-width="1"/>
+     <path d="M9 94C-12 75 65 57 101 60M144 54c42 11-35 53-130 42" stroke-dasharray="3 4"/>
+     <path d="M37 99Q81 90 116 62" stroke-width="2.7"/>
+     <use href="#plane" x="85" y="39" width="49" height="45" transform="rotate(-27 110 60)"/>
+     <path fill="#bc7941" stroke="none" d="M58 40l2 9 9 2-9 2-2 9-2-9-9-2 9-2zm40 50 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+    </g>
+   </svg>
+  </div>
+ </button>
+ <div id="book">
+  <div id="back"></div>
+  <div id="concertina"></div>
+ </div>
+</main>
+<footer>
+ <button id="status" title="浏览所有跨页" aria-haspopup="dialog"><span></span><small></small></button>
+ <div id="controls">
+  <button class="prev" aria-label="上一页" title="上一页"><svg><use href="#chev"/></svg></button>
+  <div class="progress">
+    <b id="now"></b><div class="rail"><div></div><svg><use href="#plane"/></svg><input type="range" min="1" value="1" aria-label="选择页码"></div><b id="total"></b>
+  </div>
+  <button class="next" aria-label="下一页" title="下一页"><svg><use href="#chev"/></svg></button>
+ </div>
+ <div class="modes">
+ <button id="auto" aria-label="自动播放" title="自动播放"><svg><use href="#play"/></svg><span>自动播放</span></button>
+ <button id="full" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+ <button id="layout" title="单页阅读" aria-label="单页阅读"><svg><use href="#one"/></svg></button>
+ <button id="flat" title="平铺全册，左右滑动" aria-label="平铺全册，左右滑动" aria-controls="book" aria-pressed="false"><svg><use href="#fan"/></svg><span>平铺</span></button>
+ </div>
+</footer>
+<dialog id="drawer" aria-label="手账导航"><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button><div id="inside"></div></dialog>
+<dialog id="viewer" aria-label="放大查看">
+ <button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+ <button class="prev" aria-label="上一张"><svg><use href="#chev"/></svg></button>
+ <figure><div class="print-mat"><div class="exposure"></div>
+  <figcaption aria-live="polite"><span></span><i></i><svg aria-hidden="true" viewBox="0 0 30 28"><use href="#plane"/></svg><small></small></figcaption>
+ </div></figure>
+ <button class="next" aria-label="下一张"><svg><use href="#chev"/></svg></button>
+</dialog>
+</body></html>

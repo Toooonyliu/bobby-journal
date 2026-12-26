@@ -1,0 +1,77 @@
+/* A cloth cover, stacked leaves and the shadow at the sewing line */
+html,body{overflow:clip;width:100%}
+#desk{overflow:clip;overflow-clip-margin:40px}
+#book #back{
+ inset:-1.75% -1.55% -2.4%;
+ background:linear-gradient(90deg,#6e3928,#87523c 45%,#582d20 49%,#452319 50%,#703c2b 51%,#855139 58%,#603221);
+ border-radius:2.5% 2.2% 2.2% 2.5%;
+ box-shadow:inset 0 1px 2px #ffda8d80,inset 0 -2px 1px #361d14,0 2px #2a1812,0 6px 9px #100b0980,0 23px 40px #07112585
+}
+#back:before,#back:after{content:"";position:absolute;top:1.7%;bottom:1.9%;width:48.9%;background:#d8cfbb;border-radius:1.4%;box-shadow:0 1px #fcf8ee,0 3px #bfab8a,0 4px #e9e4d3}
+#back:before{left:.55%;box-shadow:-1px 1px #947a59,-2px 2px #e4d8c4,-3px 3px #b19c7f,-4px 4px #e8dec9}
+#back:after{right:.55%;box-shadow:1px 1px #947a59,2px 2px #e4d8c4,3px 3px #b19c7f,4px 4px #e8dec9}
+#book:not(.single) .fold.even{border-radius:1.2% 0 0 .75%}
+#book:not(.single) .fold:not(.even){border-radius:0 1.1% 1.3% 0}
+#book:not(.single) .fold:after{
+ background:linear-gradient(var(--toward,90deg),#26170354,#371f0a21 2.6%,#341e0811 5.5%,transparent 13%,transparent 93%,#fffaed20 98.5%,#493b2721),rgba(56,32,7,var(--shade,0));
+ box-shadow:inset 0 1px #fff9, inset 0 -1px #51361640
+}
+.fold.even{--toward:270deg}
+#book:not(.single) #concertina:after{content:"";pointer-events:none;position:absolute;left:50%;width:1px;top:0;bottom:0;background:#2e1a0a69;z-index:2;box-shadow:0 0 4px #30180550}
+#book:not(.single) .fold{box-shadow:0 0 1px #442918}
+#book.single #back{inset:-1% -2% -1.7%}
+#book.single #back:before{width:98%}
+#book.single #back:after{display:none}
+.page .landmark,.page .paper,.page .stamp,.page .lift{pointer-events:none}
+.landmark,.stamp{height:auto}
+.lift img{display:block;width:100%;filter:brightness(1.64);mask-image:radial-gradient(ellipse 6.7% 14% at 75% 34%,#000 40%,transparent 98%)}
+.page .rim{filter:drop-shadow(0 -.38cqw #fdf9ed) drop-shadow(0 -.3cqw .27cqw #39220d4d)}
+.paste{pointer-events:none;cursor:zoom-in;filter:drop-shadow(.48cqw -.3cqw #fff9eb) drop-shadow(-.56cqw .15cqw #fff9eb) drop-shadow(.3cqw .6cqw .45cqw #1f130a48)}
+.paste img{width:100%}
+.paste:after{content:"";position:absolute;inset:0;pointer-events:auto;clip-path:var(--hit)}
+.page .collage img{cursor:zoom-in}
+.page .stamp{filter:drop-shadow(.3cqw .5cqw .25cqw #160c064c)}
+.page .tape{background-image:url(../book/assets/fibre.png)!important;background-size:112cqw;background-blend-mode:soft-light;opacity:.86}
+.pic.tear{pointer-events:none}
+.pic.tear img{pointer-events:auto}
+.page .striped,.page .spots,.page .plaid,.page .gridpaper,.page .plain,.page .news,.page .blueprint{box-shadow:.25cqw .52cqw .51cqw #33211628}
+.page .striped{background:repeating-linear-gradient(125deg,#ae5038 0 1.4cqw,#f9ebd5 1.4cqw 2.6cqw)}
+.page .spots{background:radial-gradient(#fcf1ce 22%,transparent 24%) 0 0/3.3cqw 3.3cqw,#284883}
+.page .plaid{background:repeating-conic-gradient(#252729 0 25%,#f4f1df 0 50%) 0/4cqw 4cqw}
+.page .gridpaper{background:linear-gradient(#7695923d .16cqw,transparent .16cqw) 0 0/4cqw 4cqw,linear-gradient(90deg,#7695923d .16cqw,transparent .16cqw) 0 0/4cqw 4cqw,#faf7e9}
+.page .plain{background:#e3c094}
+.page .blueprint{background:repeating-linear-gradient(#304778 0 4cqw,#fcf2d83b 4cqw 4.2cqw),#304778}
+.page .news{background:repeating-linear-gradient(0deg,transparent 0 3cqw,#87877240 3cqw 3.2cqw),#f2ebd6}
+.page .street-map{box-shadow:.2cqw .4cqw .75cqw #44321a50;pointer-events:none;background-size:cover;background-position:center}
+.street-map:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff3 0%,transparent 31%,#23181220 33%,#fff6 33.3%,transparent 37% 62%,#fff4 66%,#291d0b22 66.5%,transparent 70%),linear-gradient(0deg,transparent 43%,#45250d1c 49.9%,#fff6 50%,transparent 55%)}
+.page .city-window{filter:drop-shadow(-.3cqw -.3cqw #ce942c) drop-shadow(.46cqw .35cqw #e3a94c);pointer-events:none}
+.page .city-window img{clip-path:var(--window);pointer-events:auto;filter:saturate(.98)}
+.page .city-window:after{content:"";inset:0;position:absolute;clip-path:var(--window);background:linear-gradient(118deg,#1a111a66,transparent 39%);pointer-events:none}
+.page .label{position:absolute;writing-mode:vertical-rl;transform:rotate(183deg);font:11cqw/.95 Hand;color:#943927;white-space:nowrap;pointer-events:none}
+.page .ticket{background:#fdf7e9;border-top:1.7cqw solid #204875;border-bottom:.65cqw solid #204875;box-shadow:.25cqw .5cqw .5cqw #43351c47;pointer-events:none}
+.ticket:before{content:"";position:absolute;right:15%;height:100%;border-right:.3cqw dashed #b6a885}
+.ticket:after{content:"";position:absolute;inset:14% 3% 14% 88%;background:repeating-linear-gradient(#14223c 0 .4cqw,transparent .4cqw .9cqw,#14223c .9cqw 1.1cqw, transparent 1.1cqw 1.4cqw)}
+.ticket img{position:absolute;width:34%;left:4%;top:4%}
+.ticket b{font:6.5cqw Hand;position:absolute;left:43%;top:25%;color:#274469}
+.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 17px}
+.proof img{display:block;cursor:pointer;width:100%;aspect-ratio:100/71;margin-bottom:6px;border-radius:2px}
+.proof.here img,.proof img:hover{outline:2px solid var(--thread);outline-offset:1px}
+.proof button{display:flex;align-items:center;width:100%;gap:9px;min-height:25px;font-size:13px;text-align:left}
+.proof button:hover,.proof button[aria-current=true]{color:var(--thread)}
+.proof small{font:10px Mon;opacity:.84}
+#drawer:has(.proofs) #inside{overflow:hidden;padding-bottom:0;display:flex;flex-direction:column}
+#drawer .proofs{overflow:auto;padding:4px 4px 12px;overscroll-behavior:contain}
+@media(max-width:770px){.proofs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:590px){.proofs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.proof button{font-size:12px;min-height:28px;gap:6px}}
+/* A print's paper border should not intercept touches on other cuts. */
+#desk.drag .page *{pointer-events:none!important}
+.seal{color:#a43620;opacity:.81;box-shadow:inset 0 0 0 .5cqw currentColor;border:.25cqw solid;border-radius:1cqw;font:6cqw/1.2 'Songti SC',serif;padding:1.3cqw .75cqw;writing-mode:vertical-rl;pointer-events:none}
+.page .mark{pointer-events:none}
+.page .label{left:5cqw}
+.page .chart{top:21cqw}
+.pic[data-media="26"] img{object-fit:contain}
+.pic:is([data-media="1025"],[data-media="0194"],[data-media="0828"],[data-media="2006"]) .video{left:auto;right:2cqw;top:auto;bottom:2cqw;transform:none}
+.page .city-window:after{background:linear-gradient(118deg,#1a111a52,transparent 40%)}
+.pic[data-media="43"] img{filter:brightness(1.09)}
+.page .city-window img{filter:brightness(1.03)}
+.page .tape{background-size:184cqw}
