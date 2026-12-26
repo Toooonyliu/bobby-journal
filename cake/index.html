@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030910">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='33'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+<title>Happy Birthday, Bobby! · In Transit</title>
+<style>
+@font-face{font-family:Instrument;src:url(../book/assets/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Plex;src:url(../book/assets/ibm-plex-mono-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--gold:#ffdc99;--mint:#9cf0dd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;
+ padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));
+ background:radial-gradient(ellipse 60% 68% at 50% 53%,#091c28 0,#06121d 53%,#030910 100%);
+ color:#fff6df;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,a{border:0;padding:0;text-decoration:none;cursor:pointer;font:inherit;color:inherit;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{--size:min(96vw,61vh,650px);--size:min(96vw,61svh,650px);
+ position:relative;display:flex;align-items:center;flex-direction:column;
+ gap:clamp(10px,3.3vh,44px);gap:clamp(8px,calc((100svh - var(--size) - 235px)*.22),48px)}
+header,footer{display:grid;justify-items:center;align-content:center}
+header{gap:10px;color:var(--gold)}
+.route{width:clamp(135px,calc(var(--size) * .42),210px);overflow:visible}
+time{font:clamp(11px,calc(var(--size)*.028),14px) Plex,monospace;letter-spacing:.28em;padding-left:.28em}
+#art{position:relative;width:var(--size);height:var(--size);display:block;border-radius:10%;user-select:none}
+#particles,#code{display:block;position:absolute;inset:0;width:100%;height:100%}
+#code{opacity:0;pointer-events:none;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.ready #code{opacity:1;pointer-events:auto}
+.ready #particles{visibility:hidden}
+h1{font:italic min(calc(var(--size)*.114),10vw)/1.12 Instrument,Georgia,serif;letter-spacing:-.012em;
+ white-space:nowrap;margin:0;text-shadow:0 2px 25px #ffc97822}
+h1 em{color:var(--gold)}
+footer{gap:clamp(16px,3.6vh,36px)}
+.controls,.actions,#show{display:flex;justify-content:center;align-items:center}
+.controls{height:46px;position:relative}
+.actions{gap:clamp(7px,3.5vw,19px)}
+#show,.action{height:44px;padding:0 21px;gap:10px;color:var(--mint);border:1px solid #7ae8d44d;
+ background:#0f2f3647;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;
+ font-size:13px;letter-spacing:.1em;transition:background .25s,border-color .25s}
+.action{padding:0 18px;gap:6px}
+.choice{border-color:transparent;color:#c5d2d6;background:none;padding:0 3px;letter-spacing:.06em}
+[hidden]{display:none!important}
+@media(hover:hover){#show:hover,.action:hover{background:#17434488;border-color:#85fce1ab}.choice:hover{color:white;background:none;border-color:transparent}}
+@media(max-width:350px){.actions{gap:5px}.actions a{padding:0 11px}}
+@media(max-height:560px) and (orientation:landscape){
+ main{--size:min(86svh,48vw);display:grid;grid-template-columns:auto 45vw;gap:5vh 0}
+ header{align-self:end}#art{grid-column:1;grid-row:1 / 3}
+ footer{align-self:start}h1{font-size:5.1vw}.route{width:117px}
+ .action,#show{font-size:12px;padding:0 11px}.actions{gap:5px}.choice{padding:0}
+}
+@media(max-width:640px) and (orientation:landscape) and (max-height:560px){
+ .choice svg{display:none}
+}
+@media(max-height:630px) and (orientation:portrait){main{--size:min(96vw,55svh)}footer{gap:14px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <svg class="route" viewBox="0 0 192 35" fill="currentColor" aria-hidden="true">
+      <path d="M8 28Q47 10 77 16M114 16Q150 11 184 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1 5" fill="none" opacity=".7"/>
+      <path d="M5 22l1.2 4.8L11 28l-4.8 1.2L5 34l-1.2-4.8L0 28l3.8-1.2zM187 22l1.2 4.8L192 28l-3.8 1.2L187 34l-1.2-4.8L181 28l4.8-1.2z"/>
+      <path d="M96 1c1.1 0 2 2.8 2 5v6l12 8v2l-12-4v8l4 3v1.5l-6-1.6-6 1.6V29l4-3v-8l-12 4v-2l12-8V6c0-2.2.9-5 2-5Z" transform="rotate(32 96 16)"/>
+    </svg>
+    <time datetime="2026-12-26">26 DEC 2026</time>
+  </header>
+  <button id="art" type="button" aria-label="将生日蛋糕变成手账二维码">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <img id="code" alt="Bobby in Transit 手账二维码" draggable="false">
+  </button>
+  <footer>
+    <h1 lang="en">Happy Birthday, <em>Bobby!</em></h1>
+    <div class="controls">
+      <button id="show" type="button" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM9.4 12V9.4H12m3-.7V12h-2.5v3H9.4m5.6-1.6v2.3"/>
+        </svg>轻触蛋糕，查看二维码
+      </button>
+      <div class="actions">
+        <button class="action choice" id="back" type="button" hidden>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2 1.8 5.2 5 8.4M2 5.2h8a4 4 0 1 1 0 8H6"/></svg>变回蛋糕
+        </button>
+        <button class="action choice" id="swap" type="button" hidden>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/></svg><span>白底码</span>
+        </button>
+        <a class="action" href="https://toooonyliu.github.io/bobby-journal/">打开手账
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+'use strict';
+// One entry per module, without the four-module quiet zone. Level Q.
+const matrix = [
+  "111111101000110010010111001111111",
+  "100000101000001011011011101000001",
+  "101110101101011000001001001011101",
+  "101110101001101011000010001011101",
+  "101110101100011010000101001011101",
+  "100000100001111101100011001000001",
+  "111111101010101010101010101111111",
+  "000000001000100101001100000000000",
+  "011010110000101111011101101011111",
+  "000000000110010110001110111100011",
+  "010110111000110011000000010100101",
+  "101011000010000000001110101010011",
+  "110010111110010100001101111001001",
+  "010110010010111101010010111000101",
+  "010100110100111100000010010000011",
+  "010011000110110111001111101100010",
+  "010100110101001100111101111000000",
+  "110110001100101111001100101100011",
+  "100001100111101001101110001000111",
+  "000110011101010101101100111110000",
+  "100110101100111101011101111001011",
+  "000101010010110111000000011001111",
+  "100111110111011111101000011101111",
+  "011001011100110111011101010010001",
+  "101010100001011110111101111110000",
+  "000000001101001111100001100011001",
+  "111111101101010010000101101010111",
+  "100000100010100101111100100010010",
+  "101110101111111010101100111111000",
+  "101110100001001010001000100010111",
+  "101110101100100001100011000011001",
+  "100000101000011110010110110011010",
+  "111111100101111010100101100010011"
+];
+const byId = id => document.getElementById(id);
+const art = byId('art'), code = byId('code'), canvas = byId('particles');
+const ctx = canvas.getContext('2d'), sky = byId('sky'), stars = sky.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const {PI, cos, sin, abs, sqrt, floor, max, min, hypot} = Math;
+const TAU = PI*2, S = 984, step = S/(matrix.length+8);
+const clamp = n => max(0,min(1,n));
+function ease(x) { x=clamp(x); return x*x*(3-2*x); }
+function generator(seed) {
+  return () => ((seed = Math.imul(seed,1664525)+1013904223 >>> 0) / 4294967296);
+}
+const rand = generator(241226);
+const pick = values => values[floor(rand()*values.length)];
+function surface(width,height=width) {
+  const c = document.createElement('canvas');
+  c.width=width; c.height=height;
+  return c;
+}
+const vanilla = ['#fffce4','#fff5d7','#fff1b2','#fffdfa','#ffe79c'];
+const honey = ['#ffbc52','#ff984c','#ffce68','#ffe385','#ec8544'];
+const strawberry = ['#fa5b78','#ff8f91','#ff4261','#fe6d76','#ff9b94'];
+const blush = ['#ff97a0','#ffb3a4','#ff708d','#ff9da4','#ffdcbe'];
+const mint = ['#44edc1','#88ffde','#5ad7be','#70e1da','#baffed'];
+const teal = ['#239d95','#2c8292','#2ac2af','#43c4c0','#29b194'];
+const ice = ['#8fcffd','#d1faff','#97e4ea','#4fbfd1'];
+const glyphs = [];
+// The cake is sampled on a fixed type grid. Layers are drawn from back to front.
+function buildCake() {
+  const grid = new Map();
+  function mark(i,j,colors,chars='@%0&#*',power=1,flame=0) {
+    const x=i*12+S/2,y=j*17+8;
+    grid.set(j*100+i,{x,y,color:pick(colors),char:pick(chars),power,flame});
+  }
+  function disk(y,rx,ry,draw) {
+    for(let i=-floor(rx/12); i<=floor(rx/12); i++) {
+      const u=i*12/rx;
+      draw(i,u,ry*sqrt(1-u*u),y);
+    }
+  }
+  function plate() {
+    disk(798,458,129,(i,u,d,y)=>{
+      for(let j=37;j<=56;j++) {
+        const v = j*17+8-y;
+        if(abs(v)<=d+1) mark(i,j,teal,'-:.=*',.62);
+        if(abs(v-d)<10 || abs(v+d)<9) mark(i,j,ice,'+=*#');
+        if(v>d+10 && v<d+33 && abs(u)<.965) mark(i,j,teal,'+=:*',.75);
+      }
+    });
+  }
+  function tier(y,rx,ry,h,top) {
+    disk(y,rx,ry,(i,u,d)=>{
+      const rim=y+d, under=rim+h;
+      const wave=cos((top?5:7)*Math.asin(u)*2);
+      const drip=30+20*wave+26*Math.pow(max(0,wave),5);
+      const light=1-.42*Math.pow(abs(u),3);
+      for(let j=14;j<=54;j++) {
+        const v=j*17+8;
+        if(v<y-d-4 || v>under+4) continue;
+        if(v<rim-11) {
+          const back = v<y-d+17;
+          mark(i,j,back?vanilla:pick([vanilla,blush,vanilla]),back?'@0#':'o*+%#0',back?1:.94);
+        } else if(v-rim<drip) {
+          mark(i,j,vanilla,'@#0@&%',light);
+        } else if(v-rim<drip+16) {
+          mark(i,j,top?mint:strawberry,'oO#*%',light);
+        } else if(under-v<14) {
+          mark(i,j,top?teal:strawberry,'#%@',light*.78);
+        } else if(under-v<34) {
+          mark(i,j,vanilla,'0@*#',light);
+        } else if(under-v<52) {
+          mark(i,j,top?teal:strawberry,'=%##',light);
+        } else {
+          const candy=rand()<.125;
+          mark(i,j,candy?pick([ice,honey,vanilla]):top?mint:blush,
+               candy?'+*':pick(['@#0*%&&','+*#%o=']),light*(.72+rand()*.28));
+        }
+      }
+    });
+  }
+  function berry(x,y) {
+    const rows=['  v|v  ',' \\|// ',' .@@@. ','+@@#@@+','@@*@#@#',' #@@#@ ','  *@*  '];
+    rows.forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c===' ') return;
+      const palette=j<2?mint:(j===3 && i===2 || j===4 && i===1)?vanilla:
+                    (i+j)%5===0?honey:strawberry;
+      mark(x+i-3,y+j-5,palette,j<2?c:'@#@0%',j<2?1:i>4?.8:1);
+    }));
+  }
+  function icing(x,y) {
+    ['  *  ',' o@o ','@&#0@'].forEach((s,j)=>[...s].forEach((c,i)=>{
+      if(c!==' ')mark(x+i-2,y+j-2,vanilla,c);
+    }));
+  }
+  function candle(x,digit) {
+    const shapes = {
+      2:['  xxxxxxx  ',' xxxxxxxxx ','xxxx   xxxx','xxx     xxx','       xxxx','      xxxx ','    xxxxx  ','   xxxx    ','  xxxx     ',' xxxx   xxx','xxxxxxxxxxx','xxxxxxxxxxx'],
+      4:['      xxxx ','     xxxxx ','    xxxxxx ','   xxx xxx ','  xxx  xxx ',' xxxx  xxx ','xxxx   xxx ','xxxxxxxxxxx','xxxxxxxxxxx','       xxx ','       xxx ','       xxx ']
+    };
+    const wick=x+(digit===4?3:0);
+    for(const j of [20,21]) mark(wick,j,honey,'|');
+    shapes[digit].forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c===' ')return;
+      const side=row[i+1]!=='x' || shapes[digit][j+1]?.[i]!=='x';
+      mark(x+i-5,8+j,side?honey:vanilla,side?'@@#':'@#0',1);
+    }));
+    mark(wick,7,honey,'|');
+    ['    .  ','   +*  ','  ***  ',' **@** ',' #@@@# ','  #@#  '].forEach((row,j)=>[...row].forEach((c,i)=>{
+      if(c!==' ') mark(wick+i-3,1+j,c==='@'?vanilla:honey,c,1,j+1);
+    }));
+  }
+  plate();
+  tier(627,401,92,168,false);
+  for(const sign of [-1,1]){
+    berry(29*sign,38);
+    icing(25*sign,40);
+    berry(20*sign,41);
+    icing(15*sign,42);
+    berry(10*sign,42);
+    icing(5*sign,42);
+  }
+  berry(0,42);
+  tier(414,271,61,140,true);
+  for(const sign of [-1,1]) {
+    berry(19*sign,23);
+    icing(15*sign,25);
+    berry(10*sign,26);
+    icing(5*sign,26);
+  }
+  berry(0,26);
+  candle(-8,2); candle(8,4);
+  glyphs.push(...grid.values());
+}
+buildCake();
+
+// Preserve all finder squares and the quiet zone, including on small screens.
+const tiles = [];
+matrix.forEach((row,j)=>[...row].forEach((cell,i)=>{
+  if(cell==='0') return;
+  const d = matrix.length-4;
+  const distance = min(...[[3,3],[3,d],[d,3]].map(([x,y])=>max(abs(i-x),abs(j-y))));
+  const eye = distance<2;
+  const accent = distance>3 && rand()<.096;
+  const color = eye?pick(['#ffdf82','#ffcb62','#ffeb99']):
+                accent?pick(['#ff8591','#fff4c7','#8bceff','#ffcd70']):
+                distance===3?pick(mint):pick(['#71e1be','#67e6cd','#61dab3','#a1f2dd','#50cbae','#9ceddb']);
+  const ink=eye?'#914614':accent?'#9c354c':'#083f42';
+  tiles.push({x:(i+4.5)*step,y:(j+4.5)*step,color,ink});
+}));
+function tile(c,x,y,w,color,alpha=1) {
+  c.fillStyle=color;
+  c.globalAlpha=alpha;
+  c.fillRect(x-w/2,y-w/2,w,w);
+}
+function paper(c,positive,opacity=1) {
+  c.globalAlpha=opacity;
+  c.fillStyle=positive?'#fff':'#030d14';
+  c.beginPath(); c.roundRect(2,2,S-4,S-4,54);
+  c.fill();
+  c.lineWidth=2; c.strokeStyle=positive?'#fff':'#30524e'; c.stroke();
+}
+function makeQR(positive=false) {
+  const result=surface(S*2), g=result.getContext('2d');
+  g.scale(2,2);
+  if(positive){g.fillStyle='#fff';g.fillRect(0,0,S,S);}
+  paper(g,positive);
+  for(const t of tiles) tile(g,t.x,t.y,step-1,positive?t.ink:t.color);
+  return result;
+}
+let positive, qr;
+const swap=byId('swap');
+function setTheme(light) {
+  positive=light;
+  qr=makeQR(light);
+  code.src=qr.toDataURL();
+  swap.querySelector('span').textContent=light?'深底码':'白底码';
+}
+setTheme(false);
+// Recursively pair nearby groups. Every character has an actual QR destination.
+function pair(points,targets,axis='y') {
+  if(targets.length===1) {
+    points.forEach((g,i)=>{
+      const direction=rand()*TAU;
+      g.target=targets[0]; g.primary=i===0;
+      g.angle=.84-g.y*.00059+rand()*.38;
+      g.dx=cos(direction)*(18+rand()*78);
+      g.dy=sin(direction)*(12+rand()*70);
+      g.delay=(g.y/S)*.14+rand()*.14;
+    });
+    return;
+  }
+  const order=(a,b)=>a[axis]-b[axis];
+  points.sort(order); targets.sort(order);
+  const mid=floor(targets.length/2), n=Math.round(points.length*mid/targets.length);
+  const next=axis==='x'?'y':'x';
+  pair(points.slice(0,n),targets.slice(0,mid),next);
+  pair(points.slice(n),targets.slice(mid),next);
+}
+pair(glyphs.slice(),tiles.slice());
+function halo(c,x,y,r,color,alpha) {
+  const light=c.createRadialGradient(x,y,0,x,y,r);
+  light.addColorStop(0,color);light.addColorStop(1,color+'00');
+  c.globalAlpha=alpha; c.fillStyle=light;
+  c.fillRect(x-r,y-r,r*2,r*2);
+}
+function spark(c,x,y,r,color,alpha) {
+  c.fillStyle=color; c.globalAlpha=alpha;
+  c.beginPath(); c.moveTo(x,y-r);
+  for(let i=0;i<4;i++) {
+    const a=i*PI/2;
+    c.quadraticCurveTo(x+r*.105*(cos(a)+sin(a)),y+r*.13*(sin(a)-cos(a)),x+.8*r*cos(a),y+r*sin(a));
+  }
+  c.fill();
+}
+// A cached glyph atlas avoids re-rasterizing the individual letters as they fly.
+const atlas=surface(48*48,48*Math.ceil(glyphs.length/48));
+const still=surface(S*2), glow=surface(S/2);
+function typeset() {
+  const a=atlas.getContext('2d');
+  a.clearRect(0,0,atlas.width,atlas.height);
+  a.font='bold 38px Plex, Menlo, monospace'; a.textAlign='center'; a.textBaseline='middle';
+  glyphs.forEach((g,i)=>{
+    g.u=i%48*48;g.v=floor(i/48)*48;
+    a.fillStyle=g.color; a.fillText(g.char,g.u+24,g.v+25);
+  });
+  const s=still.getContext('2d'), b=glow.getContext('2d');
+  s.setTransform(2,0,0,2,0,0);s.clearRect(0,0,S,S);
+  for(const g of glyphs) if(!g.flame) letter(s,g,g.x,g.y,24,g.power);
+  b.clearRect(0,0,glow.width,glow.height);
+  b.filter='blur(5px)'; b.drawImage(still,0,0,glow.width,glow.height);
+}
+function letter(c,g,x,y,w,opacity) {
+  c.globalAlpha=opacity;
+  c.drawImage(atlas,g.u,g.v,48,48,x-w/2,y-w/2,w,w);
+}
+const glints=[
+  [95,381,21],[166,265,10],[277,134,18],[692,121,10],[767,237,23],
+  [905,512,16],[69,551,9],[837,372,8],[221,507,14],[740,506,14],
+  [339,681,11],[652,720,16],[308,440,15],[492,846,11],[809,820,15]
+];
+function draw(c,t,ms) {
+  c.save();
+  c.clearRect(0,0,S,S);
+  if(t>=1) {
+    c.drawImage(qr,0,0,S,S);
+    c.restore(); return;
+  }
+  const rest=1-ease(t/.44);
+  if(t>.55) paper(c,positive,ease((t-.55)/.45));
+  if(rest>0) {
+    for(const x of [S/2-96,S/2+132]) {
+      const f=sin(ms*.005+x)*.5+sin(ms*.013+x)*.3;
+      halo(c,x,95,93+f*6,'#ff8a17',rest*(.22+.045*f));
+      halo(c,x,86,50+f*6,'#ffb322',rest*(.24+.09*f));
+    }
+    c.globalCompositeOperation='lighter';
+    c.globalAlpha=.61*rest;c.drawImage(glow,0,0,S,S);
+    c.globalCompositeOperation='source-over';
+  }
+  if(t===0) { c.globalAlpha=1;c.drawImage(still,0,0,S,S); }
+  for(const g of glyphs) {
+    if(t===0 && !g.flame) continue;
+    const m=clamp((t-g.delay)/.72), u=ease(m), wave=sin(PI*u), to=g.target;
+    const block=ease((m-.45)/.48);
+    const color=positive?to.ink:to.color;
+    if(m===1) {if(g.primary)tile(c,to.x,to.y,step-1,color);continue;}
+    const f=g.flame?sin(ms*.009+g.x*.01)*((7-g.flame)*1.2):0;
+    const a=g.angle*wave, px=(g.x+f-S/2)*(1-u)+(to.x-S/2)*u;
+    const py=(g.y+f*.64-S/2)*(1-u)+(to.y-S/2)*u;
+    const x=S/2+px*cos(a)-py*sin(a)+g.dx*wave;
+    const y=S/2+px*sin(a)+py*cos(a)+g.dy*wave;
+    if(block<1)letter(c,g,x,y,24-4*wave,g.power*(1-block));
+    if(g.primary && block>0) tile(c,x,y,(step-1)*(.25+.75*block),color,block);
+  }
+  if(rest>0) glints.forEach(([x,y,r],i)=>{
+    const k=.5+.5*cos(i*1.92+ms*(.0016+i*.000046));
+    const color=i%3===1?'#99fbe5':i%3===2?'#fffbee':'#ffdb83';
+    halo(c,x,y,r*1.9,color,.13*k*rest);
+    spark(c,x,y,r*(.5+.7*k),color,(.35+.65*k)*rest);
+  });
+  c.restore();
+}
+const randomStar=generator(1982);
+const dust=Array.from({length:350},(_,i)=>({
+  u:randomStar(),v:randomStar(),phase:randomStar()*TAU,
+  speed:.0007+randomStar()*.0017,r:.42+randomStar()*.88,
+  tint:i%6===0?'#ffd692':i%3===0?'#85e6dd':'#d4edff'
+}));
+function drawSky(ms,w,h) {
+  stars.clearRect(0,0,w,h);
+  const total=min(dust.length,Math.ceil(w*h/4100));
+  for(let i=0;i<total;i++){
+    const {u,v,phase,speed,r,tint}=dust[i], k=.5+.5*cos(ms*speed+phase);
+    const x=w*u+3*sin(ms*.00038+phase), y=(v*h+ms*speed*1.4)%(h+12)-6;
+    if(i%10===0) {
+      halo(stars,x,y,8,tint,.1*k);
+      spark(stars,x,y,r*4,tint,.22+.6*k);
+    } else tile(stars,x,y,r*1.55,tint,.17+.48*k);
+  }
+  stars.globalAlpha=1;
+}
+let progress=0, target=0, prevTime=0, lastArt=-1000, lastSky=-1000, timer=0;
+let width=0, height=0;
+function paint(ms,force=false) {
+  if(force || ms-lastSky>58) {drawSky(ms,width,height);lastSky=ms;}
+  if(force || progress!==target || (progress===0 && ms-lastArt>42)) {
+    if(reduce.matches) progress=target;
+    else if(progress!==target){
+      const dt=min(60,ms-prevTime)/1550;
+      progress=target?min(1,progress+dt):max(0,progress-dt);
+    }
+    draw(ctx,progress,ms); lastArt=ms;
+    art.classList.toggle('ready',progress===1);
+  }
+  prevTime=ms;
+}
+function loop(ms) {
+  timer=0;paint(ms);
+  if(!reduce.matches && !document.hidden) timer=requestAnimationFrame(loop);
+}
+function refresh() {
+  cancelAnimationFrame(timer);timer=0;
+  const ms=performance.now();
+  prevTime=ms;
+  paint(ms,true);
+  if(!reduce.matches && !document.hidden) timer=requestAnimationFrame(loop);
+}
+function resize() {
+  const dpr=min(3,devicePixelRatio||1);
+  width=sky.clientWidth; height=sky.clientHeight;
+  sky.width=Math.round(width*dpr);sky.height=Math.round(height*dpr);
+  stars.setTransform(dpr,0,0,dpr,0,0);
+  const pixels=min(S*2,max(S,Math.round(art.clientWidth*dpr)));
+  canvas.width=canvas.height=pixels;
+  ctx.setTransform(pixels/S,0,0,pixels/S,0,0);
+  refresh();
+}
+const show=byId('show'),back=byId('back'),actions=back.parentNode;
+function toggle() {
+  const moveFocus=document.activeElement===show || document.activeElement===back;
+  target=1-target;
+  show.hidden=!!target;
+  actions.hidden=!target;
+  art.setAttribute('aria-label',target?'手账二维码，轻触变回蛋糕':'将生日蛋糕变成手账二维码');
+  if(moveFocus)(target?back:show).focus({preventScroll:true});
+  refresh();
+}
+art.addEventListener('click',toggle);
+show.addEventListener('click',toggle);
+back.addEventListener('click',toggle);
+swap.addEventListener('click',()=>{setTheme(!positive);refresh();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && target)toggle();});
+window.addEventListener('resize',resize);
+document.addEventListener('visibilitychange',refresh);
+reduce.addEventListener('change',refresh);
+actions.hidden=true;show.hidden=false;back.hidden=false;swap.hidden=false;
+typeset();resize();
+document.fonts.load('38px Plex').then(()=>{typeset();refresh();}).catch(()=>{});
+</script>
+</body>
+</html>
