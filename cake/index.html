@@ -226,215 +226,277 @@ function spark(c,x,y,r,color,alpha) {
   c.fill();
 }
 
-// One lit square per QR module. Each row is a hand-pixelled slice of the cake.
-const sprite = [
-  "...............o........o............",
-  "..............yo.......yo............",
-  ".............ywy......ywy............",
-  ".............owo......owo............",
-  "..............y........y.............",
-  "..............t........t.............",
-  "............wwwww......ww............",
-  "...........yy...wy....www............",
-  "...........y....yy...w.yy............",
-  "...............yy...yy.yy............",
-  "..............yy...yy..yy............",
-  ".......G.G...yy....yyyyyyy.G.G.......",
-  ".......GqG..yy.........yy..GqG.......",
-  "......prrrpyyyyyyy.....oo.prrrp......",
-  "......rwlpr...o........o..rwlpr......",
-  "......rppprkkkkkkkkkkkkkkkrpppr......",
-  ".......rrrvvvvvvvvvvvvvvvvvrrr.......",
-  ".......vkvvvvvvvvvvvvvvvvvvkkk.......",
-  "......kkgkvvvvvvvvvvvvvvvvvkgkt......",
-  "......ddhgvvvvkkvvvvvkkvvvvggdd......",
-  "......gmhhkvkkggkvvvkggkkvkjggd......",
-  "......gmhhgkggmmgkkkgmmggkgjggd......",
-  "......gmhhhgmmmmmgggmmmjjgjjggd......",
-  "......gmhhhhwemmmmmmmmwejjjjggd......",
-  "......gmhhhheemmmmmmmmeejjjjggd......",
-  "......vmhllleemmemmmemeejlllggt......",
-  "......rvvvhhmmmmmeeemmmjjjjvttr......",
-  "......krllvvvmmmmmmmmmmjvvvpprk......",
-  ".....btkkklllvvvvvvvvvvvlppkkktb.....",
-  "..ccbbbtttkkklllllllllllkkktttbbbcc..",
-  "....ccccbttttkkkkkkkkkkkttttbcccc....",
-  "........cccctttttttttttttcccc........",
-  "............uuuuuuuuuuuuu............",
-  ".....................................",
-  ".....................................",
-  ".....................................",
-  "....................................."
-];
-const palette = {
-  o:'#ff8c36', y:'#ffcd56', w:'#fffbd7', t:'#efa360', k:'#ffd09b', v:'#fff3cc',
-  p:'#ff6171', r:'#df3151', l:'#ff9693', e:'#182238', G:'#47d38e', q:'#10976b',
-  h:'#a0ffdd', m:'#65ebc6', j:'#34ccae', g:'#19a99a', d:'#0a787d',
-  b:'#296e89', c:'#84dcf3', u:'#3894ba'
-};
-const center=S/2, pitch=26;
-const mix=(a,b,t)=>a+(b-a)*t;
-const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
-function polar(x,y) {
-  return {r:hypot(x,y),a:Math.atan2(x,-y)};
-}
+// The cake is a set of letters on physical surfaces, in object space.
+// The camera looks down a little so that the top and the plate read as ellipses.
+const center=S/2, tilt=.235, lid=451, plate=789;
 const cake=[];
-sprite.forEach((row,j)=>[...row].forEach((key,i)=>{
-  if(key==='.')return;
-  const x=(i-18)*pitch, y=(j-16)*pitch;
-  cake.push({...polar(x,y),x,y,key,flame:j<5,lid:(key==='e'||key==='w') && (j===23||j===25) && abs(i-18)>=4,color:rgb(palette[key])});
-}));
-
-// Match pixels by angular rank, then by radial rank within each sector.
-// This is a permutation, so there are no orphan particles or duplicated cells.
-function matchPixels(){
-  if(cake.length!==tiles.length) throw Error('The cake and QR must have equal pixel counts');
-  const byAngle=(a,b)=>a.a-b.a, byRadius=(a,b)=>a.r-b.r;
-  const points=cake.slice().sort(byAngle);
-  const cells=tiles.map(t=>({...polar(t.x-center,t.y-center),...t})).sort(byAngle);
-  const pairs=[];
-  const sector=24;
-  for(let i=0;i<points.length;i+=sector) {
-    const a=points.slice(i,i+sector).sort(byRadius);
-    const b=cells.slice(i,i+sector).sort(byRadius);
-    a.forEach((pixel,j)=>{
-      const cell=b[j];
-      const delta=Math.atan2(sin(cell.a-pixel.a),cos(cell.a-pixel.a));
-      const radius=(pixel.r+cell.r)/2;
-      pairs.push({pixel,cell,delta,radius,normal:rgb(cell.color),light:rgb(cell.ink)});
-    });
+const mix=(a,b,t)=>a+(b-a)*t;
+const cream=['#ffefb6','#fff9dd','#fff3ce','#ffd68d'];
+const caramel=['#ff9245','#ffbe6c','#ffdc89'];
+const icing=['#42f5cc','#55e3c1','#49dcb7','#9cffdc','#65eac8'];
+const berry=['#ff5473','#ff4369','#ff796d','#ff3858'];
+const blue=['#3a9dc3','#53c5df','#83eaf3'];
+const leaf=['#28cda1','#76f98e','#baff9a'];
+const candle=['#ffbd4f','#ffe785','#ffcf60','#fff1ae'];
+function letter(x,y,z,palette,glyphs='@0##%*+o',nx=0,nz=0,fire=false) {
+  cake.push({x,y:y-center,z,nx,nz,fire,
+    char:pick(glyphs),color:pick(palette),phase:rand()*TAU});
+}
+function ring(r,y,d,paint) {
+  const count=2*Math.round(PI*r/d);
+  for(let i=-count/2;i<count/2;i++){
+    const angle=TAU*i/count;
+    const [palette,chars]=paint(i,angle);
+    if(palette)letter(r*sin(angle),y,r*cos(angle),palette,chars,sin(angle),cos(angle));
   }
-  return pairs;
 }
-
-const particles=matchPixels().sort((a,b)=>a.radius-b.radius);
-const random=generator(1226);
-particles.forEach((p,i)=>{
-  // The shared intermediate positions describe five curved arms of a galaxy.
-  const rank=sqrt((i+.5)/particles.length);
-  const r=p.orbit=rank*418+random()*29;
-  const velocity=(.62-rank)*1.68;
-  const mid=p.pixel.a+(TAU+p.delta)/2+velocity;
-  const spacing=TAU/5;
-  const phase=mid+r*.0097;
-  const pull=Math.round(phase/spacing)*spacing-phase;
-  const maxBend=.29*(TAU-abs(p.delta));
-  p.bend=max(-maxBend,min(maxBend,velocity+pull*(.54+random()*.31)+(random()-.5)*.095));
-  p.depth=random();
-  p.glow='yowktv'.includes(p.pixel.key)?1:'rlp'.includes(p.pixel.key)?2:'buc'.includes(p.pixel.key)?3:0;
-  p.size=7.5+p.depth*8.5;
-  p.twinkle=random()*TAU;
-});
-
-// t goes from 0 to 1 on each leg. The two arcs share their end coordinates.
-// The bend is bounded: d(angle)/dt = travel + PI*bend*cos(PI*t) stays positive.
-function pathPoint(p,t,returning) {
-  const a=returning?p.cell:p.pixel, b=returning?p.pixel:p.cell;
-  if(t===0)return returning?[a.x,a.y]:[center+a.x,center+a.y];
-  if(t===1)return returning?[center+b.x,center+b.y]:[b.x,b.y];
-  const travel=TAU+(returning?-p.delta:p.delta);
-  const curve=sin(PI*t);
-  const angle=a.a+travel*t+p.bend*curve;
-  const dx=sin(angle),dy=-cos(angle);
-  let r=mix(mix(a.r,b.r,t),p.orbit,curve);
-  // Ease the extreme corners inside the canvas as the square turns.
-  const edge=472/max(abs(dx),abs(dy));
-  const slack=max(0,52-abs(edge-r));
-  r=min(r,edge)-slack*slack/208;
-  return [center+r*dx,center+r*dy];
-}
-
-function colorAt(p,q,light,ms,blink) {
-  const {pixel}=p, to=positive?p.light:p.normal;
-  const tint=ease((q-.15)/.74);
-  if(q===1)return positive?p.cell.ink:p.cell.color;
-  const flicker=pixel.flame?(.92+.08*sin(ms*.011+p.twinkle)):1;
-  const gleam=sin(pixel.x*.009-pixel.y*.002-ms*.003);
-  const strength=mix(flicker*(1+.045*gleam),1,tint);
-  const shine=light*(.44+.4*p.depth);
-  const channel=k=>{
-    const start=pixel.lid?mix(pixel.color[k],[101,235,198][k],blink):pixel.color[k];
-    const base=mix(start,to[k],tint)*strength;
-    return Math.round(mix(base,max(base,[245,255,250][k]),shine*.44));
-  };
-  return 'rgb('+channel(0)+','+channel(1)+','+channel(2)+')';
-}
-
-// Tiny cached light sprites avoid a blur filter per moving square.
-const glows=['#55ffca','#ffbf4a','#ff526c','#71cfff'].map(color=>{
-  const s=surface(64);
-  halo(s.getContext('2d'),32,32,32,color,1);
-  return s;
-});
-// Accumulate the soft light on a small surface, then blend it in one pass.
-// Only the glow is downsampled. Tile edges and the QR remain at display resolution.
-const lightMap=surface(S/6);
-const lightCtx=lightMap.getContext('2d',{willReadFrequently:true});
-lightCtx.scale(1/6,1/6);
-lightCtx.globalCompositeOperation='lighter';
-function gleam(c,idx,x,y,r,a) {
-  c.globalAlpha=a;c.drawImage(glows[idx],x-r,y-r,r*2,r*2);
-}
-const glints=[[84,322,18],[207,149,13],[100,196,7],[742,97,16],[892,306,19],[825,210,8],[58,596,10],[923,702,9]];
-function drawGlints(c,q,ms) {
-  const rest=1-ease(q/.12);
-  if(rest===0)return;
-
-  glints.forEach(([x,y,r],i)=>{
-    const k=.55+.45*cos(ms*.002+i*1.8);
-    gleam(c,i%2,x,y,2*r,.15*k*rest);
-    const w=r*(.6+.55*k);
-    const col=i%2?'#9df9e4':'#ffe094';
-    for(const sign of [-1,0,1]) {
-      tile(c,x+sign*w*.57,y,w*.54,col,(.3+.6*k)*rest);
-      if(sign)tile(c,x,y+sign*w*.57,w*.54,col,(.3+.6*k)*rest);
-    }
+// Enamel plate and its gilded rim.
+for(let i=0;i<3;i++)ring(415-i*8,798+i*14,14,()=>[i===1?cream:blue,'*==#o']);
+ring(362,plate,14,()=>[blue,'+o*=']);
+const radius=324;
+for(let j=0;j<22;j++){
+  ring(radius+(j<2?3:0),456+j*15.6,13,(i,angle)=>{
+    const x=abs(i);
+    const drip=3.25+1.75*cos(angle*13)+.25*sin(angle*31);
+    if(j<=drip)return [cream,j===0?'@@##':'@@@#%0*'];
+    if(j===21)return [caramel,'#%0@'];
+    if(j===20||j===17)return [cream,'*%#=o'];
+    if(j===18||j===19)return [berry,'#+%='];
+    // Cut the face into the icing, leaving deep shadows and two catchlights.
+    const eye=((x-9)/2.53)**2+((j-9.8)/2.7)**2;
+    if(eye<1) return [j===9&&(i===-10||i===8)?cream:null,'@'];
+    if((x<=2&&(j===13||j===14))||(x===3&&(j===12||j===13)))return [null];
+    if(((x-14)/2.8)**2+((j-12.5)/1.38)**2<1)return [['#ff6688','#ff9985'],'@#%'];
+    return [icing,'@0*%#o#++'];
   });
+}
+// The top shares the cylinder's axis. Stagger the rows to avoid moiré.
+for(let j=-6;j<=6;j++){
+  for(let i=-24;i<=24;i++){
+    const x=(i+(j%2)*.5)*13,z=j*46+9*sin(i*.7);
+    if(hypot(x,z)<304){
+      const sprinkle=rand()<.09;
+      letter(x,lid,z,sprinkle?pick([icing,berry]):cream,sprinkle?'@#':'o+%*#0');
+    }
+  }
+}
+for(let i=0;i<148;i++){
+  const a=TAU*i/148;
+  letter(radius*sin(a),lid,radius*cos(a),cream,'@#0');
+}
+for(const side of [-1,1]){
+  // Fresh strawberries, including the seeds and leafy caps.
+  for(let row=0;row<7;row++){
+    const r=[31,51,60,58,48,36,18][row];
+    for(let i=0;i<24;i++){
+      const a=i*TAU/24;
+      const seed=row%2===1&&(i+row)%5===0;
+      letter(side*234+r*sin(a),339+row*16,62+r*cos(a),seed?cream:berry,
+        seed?'*':'@0%#',sin(a),cos(a));
+    }
+  }
+  for(let i=-3;i<=3;i++)for(let j=0;j<(i%2?2:1);j++)
+    letter(side*234+i*13,315+j*15+abs(i)*5,70,leaf,'#@*');
+}
+// Extruded wax numerals. Side walls and backs belong to the same mesh.
+const digits=[
+  ['..######..','.########.','###....###','##......##','........##','.......###',
+   '......###.','....####..','...###....','..###.....','.###......','##########','##########'],
+  ['.....###..','....####..','....####..','...##.##..','..##..##..','.###..##..',
+   '.##...##..','##....##..','##########','##########','......##..','......##..','......##..']
+];
+const flames=[];
+digits.forEach((rows,k)=>{
+  const offset=k?91:-91;
+  rows.forEach((row,j)=>[...row].forEach((v,i)=>{
+    if(v==='.')return;
+    const x=offset+(i-4.5)*14, y=163+j*15.5;
+    letter(x,y,18,j<2?cream:candle,'@%#0',0,1);
+    letter(x,y,-18,caramel,'#0%',0,-1);
+    for(const side of [-1,1])if(row[i+side]!=='#')
+      for(const z of [-9,6])letter(x+side*6,y,z,caramel,'#*',side,0);
+  }));
+  for(let j=0;j<6;j++)letter(offset+(k?23:0),366+15*j,0,cream,'|');
+  const wick=offset+(k?25:0);
+  letter(wick,142,0,caramel,'|');
+  flames.push(wick);
+  ['....x','...xx','..xxx','.xxox','xxoox','xooox','.xxx.'].forEach((row,j)=>
+    [...row].forEach((v,i)=>{
+      if(v!=='.')letter(wick+(i-2)*12,48+j*13,0,v==='o'?cream:caramel,'@#%*',0,0,true);
+    }));
+});
+
+// Match neighbouring glyphs to neighbouring modules in the view halfway
+// through each turn. Each letter owns a small rectangle of one QR module.
+const arc=PI*2/3, focal=3000;
+const reveal=.335, aligned=.75, sideView=.46;
+function bind(direction){
+  const angle=direction*arc*sideView;
+  const points=cake.map(p=>({
+    p,x:center+p.x*cos(angle)+p.z*sin(angle),
+    y:center+p.y+tilt*(p.z*cos(angle)-p.x*sin(angle))
+  }));
+  function partition(points,cells){
+    if(cells.length===1){
+      const t=cells[0],n=points.length,rows=Math.round(sqrt(n));
+      points.forEach((a,i)=>{
+        const row=floor(i*rows/n), first=Math.ceil(row*n/rows);
+        const cols=Math.ceil((row+1)*n/rows)-first;
+        const w=(step-1)/cols,h=(step-1)/rows;
+        const u=t.x-center+(i-first+.5-cols*.5)*w;
+        a.w=w;a.h=h;a.t=t;
+        a.tx=u*cos(arc);a.tz=direction*u*sin(arc);
+        a.ty=t.y-center+(row+.5-rows*.5)*h;
+      });
+      return;
+    }
+    const span=key=>max(...cells.map(t=>t[key]))-min(...cells.map(t=>t[key]));
+    const key=span('x')>=span('y')?'x':'y';
+    const order=(a,b)=>a[key]-b[key];
+    points.sort(order);cells.sort(order);
+    const split=floor(cells.length/2),mid=Math.round(points.length*split/cells.length);
+    partition(points.slice(0,mid),cells.slice(0,split));
+    partition(points.slice(mid),cells.slice(split));
+  }
+  // Only the visible shell unfolds. Hidden backs stay occluded.
+  const shell=points.filter(({p})=>{
+    if(p.y>=plate-center)return true;
+    return !(p.nx||p.nz)||p.nz*cos(angle)-p.nx*sin(angle)>0;
+  });
+  partition(shell,tiles.slice());
+  return points;
+}
+const paths=[bind(1),bind(-1)];
+
+// Cache the lit type once, including its soft fringe. Rebuild after Plex loads.
+const stamp=48;
+const chars=[...new Set(cake.map(p=>p.char))];
+const colors=[...new Set(cake.map(p=>p.color))];
+const atlas=surface(chars.length*stamp,colors.length*stamp);
+const pen=atlas.getContext('2d');
+let typeImage=atlas;
+for(const p of cake){
+  p.u=chars.indexOf(p.char)*stamp;
+  p.v=colors.indexOf(p.color)*stamp;
+}
+function typeset(){
+  pen.clearRect(0,0,atlas.width,atlas.height);
+  // Explicit stroke keeps counters open even when a browser synthesizes bold.
+  pen.font='30px Plex,monospace';
+  pen.lineWidth=.85;
+  pen.textBaseline='middle';pen.textAlign='center';
+  colors.forEach((color,row)=>{
+    pen.fillStyle=pen.strokeStyle=color;
+    chars.forEach((ch,col)=>{
+      const x=stamp*(col+.5),y=stamp*(row+.5);
+      pen.shadowColor=color+'c0';pen.shadowBlur=9;pen.fillText(ch,x,y);
+      pen.shadowColor='transparent';pen.strokeText(ch,x,y);
+    });
+  });
+}
+typeset();
+async function prepareType(){
+  typeset();
+  refresh();
+  if(window.createImageBitmap){
+    try { typeImage=await createImageBitmap(atlas); }
+    catch { /* The canvas itself is a usable atlas on older browsers. */ }
+  }
 }
 
 function draw(c,turn,ms) {
-  const returning=turn>=1, t=returning?turn-1:turn;
-  const q=returning?1-t:t;
+  const returning=turn>1;
+  const q=returning?2-turn:turn;
   c.save();c.clearRect(0,0,S,S);
-  if(q>.72)paper(c,positive,ease((q-.72)/.28));
-  drawGlints(c,q,ms);
-  const wave=sin(PI*t), bloom=wave*wave;
-  const blink=(1-ease(q/.06))*(1-ease(abs(ms%3850-2200)/108));
-  for(const p of particles) {
-    [p.x,p.y]=pathPoint(p,t,returning);
-    p.color=colorAt(p,q,bloom,ms,blink);
-  }
-  // Comet trails sample the same paths a fraction of a turn earlier.
-  if(bloom>.003) {
-    c.globalCompositeOperation='lighter';
-    for(const p of particles) {
-      for(let i=4;i>0;i--) {
-        const [x,y]=pathPoint(p,max(0,t-i*.006),returning);
-        tile(c,x,y,p.size*(1-i*.105),p.color,bloom*(.3-i*.058));
+  const settle=ease((q-.65)/.31);
+  if(settle>0)paper(c,positive,settle);
+  // One yaw matrix for the entire mesh. 0 -> 120 degrees and -120 -> 0
+  // keep the same direction through the pause. No spin in the screen plane.
+  const yaw=arc*(returning?-q:q),co=cos(yaw),si=sin(yaw);
+  const shape=ease((q-reveal)/(aligned-reveal)),flatten=ease((q-.66)/.34);
+  const pitch=tilt*(1-flatten), solid=ease((q-.485)/(aligned-.485));
+  // Once coplanar, batch the touching fragments of each square as one tile.
+  if(q>=aligned){
+    const angle=(returning?-1:1)*arc*(1-q);
+    const dx=cos(angle),dz=sin(angle);
+    c.translate(center,center);
+    c.globalAlpha=1;
+    for(const t of tiles){
+      const u=t.x-center,v=t.y-center,z=dz*u;
+      const scale=1+z/focal;
+      const w=dx*(2*scale-1)*(step-1),h=scale*(step-1);
+      const slope=dz*(pitch*(2*scale-1)+v/focal)*(step-1);
+      const x=dx*u*scale-w/2,y=(v+pitch*z)*scale-(h+slope)/2;
+      c.fillStyle=positive?t.ink:t.color;
+      if(q===1)c.fillRect(x,y,w,h);
+      else{
+        c.beginPath(); c.moveTo(x,y); c.lineTo(x+w,y+slope);
+        c.lineTo(x+w,y+h+slope); c.lineTo(x,y+h); c.fill();
       }
     }
+    c.restore();return;
   }
-  lightCtx.clearRect(0,0,S,S);
-  for(const p of particles) {
-    const {x,y}=p;
-    const flame=p.pixel.flame ? .12+.032*sin(ms*.009+p.pixel.x):0;
-    const power=(.022+flame)*(1-q)**3+(.06+.1*p.depth)*bloom;
-    if(power>.003)gleam(lightCtx,p.glow,x,y,mix(72,p.size*3.6,bloom),power);
+  const path=paths[+returning];
+  const rubyX=234*co, rubyZ=234*si, shift=62*si;
+  const flameColor='#ffb92d';
+  for(const wick of flames){
+    const x=center+wick*co,y=95-pitch*wick*si;
+    const glow=(1-shape)**2*(.85+.09*sin(ms*.009+wick));
+    halo(c,x,y,94,'#ff8821',glow*.38);
+    halo(c,x,y,63,flameColor,glow*.59);
   }
-  c.globalCompositeOperation='lighter';
-  c.globalAlpha=1;
-  if(q!==1)c.drawImage(lightMap,0,0,S,S);
-  c.globalCompositeOperation='source-over';
-  for(const p of particles) {
-    const px=p.pixel;
-    const {x,y}=p;
-    let size=mix(mix(pitch-1.7,step-1,q),p.size,wave);
-    if(px.flame)size*=1+.085*(1-q)*sin(ms*.01+p.twinkle);
-    tile(c,x,y,size,p.color);
-    if(q<.23) {
-      // Bright top edge on the idle tiles gives the icing a little depth.
-      c.globalAlpha=.25*(1-ease(q/.23));
-      c.fillStyle='#fffbdc';c.fillRect(x-size/2,y-size/2,size,1.8);
+  const visible=[];
+  for(const a of path){
+    const p=a.p;
+    if(!a.t && q>=sideView)continue;
+    const u=a.t?shape:0;
+    const x=u?mix(p.x,a.tx,u):p.x,z=u?mix(p.z,a.tz,u):p.z;
+    const depth=z*co-x*si;
+    a.depth=depth;
+    const scale=1+depth/focal;
+    a.x=center+(x*co+z*si)*scale;
+    a.y=center+((u?mix(p.y,a.ty,u):p.y)+pitch*depth)*scale;
+    const facing=p.nz*co-p.nx*si;
+    let light=1;
+    if(p.nz||p.nx){
+      light=ease((facing+.02)/.36)*(.55+.44*facing);
+    }
+    if(p.y>=plate-center && depth<0)light=ease((abs(a.x-center)-307)/26)*.6;
+    if(p.y===lid-center){
+      light=.32+.55*ease((depth+325)/590);
+      for(const side of [-1,1]){
+        const dz=62*co-side*rubyZ;
+        if(depth<dz){
+          const dx=a.x-center-(side*rubyX+shift)*(1+dz/focal);
+          const dy=a.y-(386+pitch*dz);
+          light*=ease((hypot(dx,dy)-51)/17);
+        }
+      }
+    }
+    if(!a.t)light*=1-ease((q-reveal)/(sideView-reveal));
+    if(!light&&!u)continue;
+    const pulse=sin(ms*.002+p.phase);
+    if(p.fire){
+      a.x+=4*sin(ms*.005+p.phase*.25)*(1-shape);
+      a.y+=3*sin(ms*.008+p.phase)*(1-shape);
+    }
+    a.power=mix(light*(.93+.07*pulse),1,u);
+    if(a.power>.005)visible.push(a);
+  }
+  visible.sort((a,b)=>a.depth-b.depth);
+  const skew=cos(arc*(1-q));
+  for(const a of visible){
+    const p=a.p;
+    if(solid<1){
+      const size=(p.fire?37:32)*(1-.26*solid);
+      c.globalAlpha=a.power*(1-solid);
+      c.drawImage(typeImage,p.u,p.v,stamp,stamp,a.x-size/2,a.y-size/2,size,size);
+    }
+    if(solid>0){
+      c.globalAlpha=a.power*solid;
+      c.fillStyle=positive?a.t.ink:a.t.color;
+      const w=a.w*skew*(1+2*a.depth/focal)+.75,h=a.h*(1+a.depth/focal)+.75;
+      c.fillRect(a.x-w/2,a.y-h/2,w,h);
     }
   }
   c.restore();
@@ -548,6 +610,7 @@ reduce.addEventListener('change',()=>{
 });
 back.hidden=false;swap.hidden=false;pause.hidden=false;
 updateControls();updatePause();resize();
+document.fonts.load('22px Plex').then(prepareType,prepareType);
 
 </script>
 </body>
